@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAE LiDAR - Portfolio Axel Grall</title>
+    <link rel="stylesheet" href="SAE_lidar.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="../../image/L-logo.png">
+    <meta name="description" content="Projet de cartographie LiDAR temps réel avec transmission sans fil ESP-NOW">
+</head>
+<body>
+    <header class="banner">
+        <div class="banner-content">
+            <h1>SAE LiDAR</h1>
+            <nav class="main-nav">
+                <a href="../../index.html">Accueil</a>
+                <a href="../../BUT1/but1.html">BUT1</a>
+                <a href="../../BUT2/but2.html">BUT2</a>
+                <a href="../../BUT3/but3.html" class="active">BUT3</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="sae-content">
+            <h2>Système de Cartographie Temps Réel & Tracking</h2>
+            <p class="sae-description">
+                Ce projet de 3ème année visait à développer un système complet d'architecture d'intérieur assistée par LiDAR. 
+                Le système scanne une pièce, détecte les murs, corrige les angles morts et transmet les données sans fil 
+                à une interface Web style "Matrix". Il intègre une chaîne complète : gestion d'énergie sur PCB, 
+                transmission RF basse latence et traitement algorithmique avancé en Python.
+            </p>
+            
+            <div class="project-details">
+                <div class="detail-card">
+                    <h3>Spécifications techniques</h3>
+                    <ul>
+                        <li><strong>Capteur :</strong> LiDAR LD19 (230400 bauds)</li>
+                        <li><strong>Portée :</strong> 12 mètres, 360°</li>
+                        <li><strong>Transmission :</strong> ESP-NOW (Latence < 10ms)</li>
+                        <li><strong>Autonomie :</strong> Batterie 12V plomb + PCB Custom</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-card">
+                    <h3>Technologies clés</h3>
+                    <ul>
+                        <li><strong>Microcontrôleur :</strong> ESP32-C3 Super Mini</li>
+                        <li><strong>Backend :</strong> Python (Flask, PySerial, NumPy)</li>
+                        <li><strong>Frontend :</strong> WebSocket, Canvas API, JS</li>
+                        <li><strong>Hardware :</strong> EasyEDA, MOSFET High-Side</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 class="step-title">cahier des charge</h3>
+            <div class="sae-table-container">
+                <table class="sae-table">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <h4>1. Cartographie Temps Réel (Acquisition)</h4>
+                                <p>Obtenir une image précise de la zone d'évolution.</p>
+                            </td>
+                            <td>
+                                <p><strong>Matériel :</strong> LiDAR LD19 (Time of Flight).</p>
+                                <p><strong>Contrainte :</strong> Flux continu 230 400 bauds.</p>
+                            </td>
+                            <td>
+                                <a href="https://docs.google.com/document/d/1OQiuUx2VcA3hX84QEBgs2AEvuLtqKz96S_ynVlUfy5Y/edit?tab=t.108uq0ojsvvc#heading=h.fvc9wuot1i2o" class="resource-link" target="_blank">📄 Voir détails "Cartographie" dans le CR</a>
+                            </td>
+                            <td>
+                                <strong>Validé.</strong> Fréquence stable 10-15Hz. Précision < 2cm atteinte.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <h4>2. Transmission Sans Fil (Communication)</h4>
+                                <p>Suppression de la liaison filaire USB.</p>
+                            </td>
+                            <td>
+                                <p><strong>Protocole :</strong> ESP-NOW (MAC-à-MAC).</p>
+                                <p><strong>Cible :</strong> Latence totale < 20ms.</p>
+                            </td>
+                            <td>
+                                <a href="https://docs.google.com/document/d/1OQiuUx2VcA3hX84QEBgs2AEvuLtqKz96S_ynVlUfy5Y/edit?tab=t.108uq0ojsvvc#heading=h.7loq9jrt2qvl" class="resource-link" target="_blank">📄 Voir détails "Transmission" dans le CR</a>
+                            </td>
+                            <td>
+                                <strong>Validé.</strong> Déport de données fluide sans effet de "ghosting".
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <h4>3. Intelligence Logicielle (Traitement)</h4>
+                                <p>Interprétation de la scène (Murs vs Robot).</p>
+                            </td>
+                            <td>
+                                <p><strong>Langage :</strong> Python (NumPy, PySerial).</p>
+                                <p><strong>Algo :</strong> Discrimination Statique/Dynamique.</p>
+                            </td>
+                            <td>
+                                <a href="https://docs.google.com/document/d/1OQiuUx2VcA3hX84QEBgs2AEvuLtqKz96S_ynVlUfy5Y/edit?tab=t.108uq0ojsvvc#heading=h.92qn62rifogo" class="resource-link" target="_blank">📄 Voir détails "Intelligence" dans le CR</a>
+                            </td>
+                            <td>
+                                <strong>Fonctionnel.</strong> Affichage type "Matrix" (Vert/Rouge) opérationnel.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <h4>4. Simulation et Robustesse (Fiabilité)</h4>
+                                <p>Continuité de service en cas de panne.</p>
+                            </td>
+                            <td>
+                                <p><strong>Sécurité :</strong> Générateur de données virtuelles.</p>
+                                <p>Gestion d'exceptions (Try/Except).</p>
+                            </td>
+                            <td>
+                                <a href="https://docs.google.com/document/d/1OQiuUx2VcA3hX84QEBgs2AEvuLtqKz96S_ynVlUfy5Y/edit?tab=t.108uq0ojsvvc#heading=h.5s3ec9njbdv8" class="resource-link" target="_blank">📄 Voir détails "Simulation" dans le CR</a>
+                            </td>
+                            <td>
+                                <strong>Validé.</strong> Basculement auto sur simulateur si capteur débranché.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="step-title">1. Électronique & Gestion d'Énergie</h3>
+            <div class="sae-table-container">
+                <table class="sae-table">
+                    <thead>
+                        <tr>
+                            <th>Tâche à réaliser</th>
+                            <th>Ressource et matériel</th>
+                            <th>Trace (Conception PCB)</th>
+                            <th>Autoévaluation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <h4>Conception du Circuit de Puissance</h4>
+                                <p>Pilotage High-Side (12V) et protection du microcontrôleur.</p>
+                            </td>
+                            <td>
+                                <p><strong>Composant clé :</strong> MOSFET IRF9530.</p>
+                                <a href="doc/IRF9530.pdf" target="_blank" class="resource-link">📄 Datasheet IRF9530</a>
+                            </td>
+                            <td>
+                                <img class="sae-image" src="image/schématique.png" alt="Schéma électrique" loading="lazy">
+                                <div style="margin-top: 8px;">
+                                    <a href="https://docs.google.com/document/d/1OQiuUx2VcA3hX84QEBgs2AEvuLtqKz96S_ynVlUfy5Y/edit?tab=t.hzosf2ytk8vc#heading=h.do37f5o8onyv" class="resource-link" target="_blank">📄 Voir "Conception" dans le CR</a>
+                                </div>
+                            </td>
+                            <td>
+                                <strong>Acquis.</strong> La cascade de transistors (NPN pilotant PMOS) fonctionne et isole le 3.3V du 12V.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <h4>Routage de la Carte (PCB)</h4>
+                                <p>Dessin des pistes et plans de masse.</p>
+                            </td>
+                            <td>
+                                <p><strong>Logiciel :</strong> EasyEDA / KiCad.</p>
+                                <p>Largeur de piste adaptée à la puissance.</p>
+                            </td>
+                            <td>
+                                <img class="sae-image" src="image/routagePCB.png" alt="Routage PCB" loading="lazy">
+                                <div style="margin-top: 8px;">
+                                    <a href="https://docs.google.com/document/d/1OQiuUx2VcA3hX84QEBgs2AEvuLtqKz96S_ynVlUfy5Y/edit?tab=t.hzosf2ytk8vc#heading=h.7jgn6h4wuzfu" class="resource-link" target="_blank">📄 Voir "Routage" dans le CR</a>
+                                </div>
+                            </td>
+                            <td>
+                                <strong>Mitigé.</strong> Erreur d'empreintes (trous trop petits). Leçon : toujours imprimer l'échelle 1:1 avant.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <h4>Intégration & Débogage</h4>
+                                <p>Assemblage et tests en charge.</p>
+                            </td>
+                            <td>
+                                <p><strong>Matériel :</strong> Fer à souder, Multimètre.</p>
+                                <p>Test batterie 12V.</p>
+                            </td>
+                            <td>
+                                <img class="sae-image" src="image/carte_finie.jpg" alt="Carte PCB soudée" loading="lazy">
+                                <img class="sae-image" src="image/carte_réaliser.jpg" alt="Carte PCB soudée" loading="lazy">
+                                <div style="margin-top: 8px;">
+                                    <a href="https://docs.google.com/document/d/1OQiuUx2VcA3hX84QEBgs2AEvuLtqKz96S_ynVlUfy5Y/edit?tab=t.hzosf2ytk8vc#heading=h.err84z9tsthq" class="resource-link" target="_blank">📄 Voir "Intégration" dans le CR</a>
+                                </div>
+                            </td>
+                            <td>
+                                <strong>Fonctionnel (avec correctif).</strong> Inversion Drain/Source corrigée par croisement manuel des pattes.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="step-title">2. Transmission Sans Fil (ESP-NOW)</h3>
+            <div class="sae-table-container">
+                <table class="sae-table">
+                    <thead>
+                        <tr>
+                            <th>Tâche à réaliser</th>
+                            <th>Ressource et matériel</th>
+                            <th>Trace (Architecture & Code)</th>
+                            <th>Autoévaluation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <h4>Sélection du Protocole & Appairage</h4>
+                                <p>Remplacer le Wi-Fi par un protocole MAC-à-MAC pour garantir le temps réel sans handshake complexe.</p>
+                            </td>
+                            <td>
+                                <p><strong>Protocole :</strong> ESP-NOW (Espressif).</p>
+                                <p><strong>Avantage :</strong> Latence minimale (< 10ms) et faible complexité.</p>
+                            </td>
+                            <td>
+                                <img class="sae-image" src="image/choix.jpg" alt="Comparatif Wi-Fi/Bluetooth/ESP-NOW" loading="lazy">
+                                <div style="margin-top: 8px;">
+                                    <a href="https://docs.google.com/document/d/1OQiuUx2VcA3hX84QEBgs2AEvuLtqKz96S_ynVlUfy5Y/edit?tab=t.0#heading=h.wyyh6ac8yxyj" class="resource-link" target="_blank">📄 Voir "Choix du Protocole" dans le CR</a>
+                                </div>
+                            </td>
+                            <td>
+                                <strong>Validé.</strong> La contrainte de latence est largement respectée. La communication est sécurisée en Unicast avec l'adresse MAC du récepteur codée en dur.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <h4>Gestion UART & Segmentation</h4>
+                                <p>Adapter le flux continu haut débit du LiDAR aux limites matérielles d'envoi du protocole sans fil.</p>
+                            </td>
+                            <td>
+                                <p><strong>Vitesse série :</strong> 230 400 bauds.</p>
+                                <p><strong>Contrainte :</strong> Limite stricte de 250 octets par paquet ESP-NOW.</p>
+                            </td>
+                            <td>
+                                <div style="margin-top: 8px;">
+                                    <a href="https://docs.google.com/document/d/1OQiuUx2VcA3hX84QEBgs2AEvuLtqKz96S_ynVlUfy5Y/edit?tab=t.0#heading=h.kxt2kmy54vf8" class="resource-link" target="_blank">📄 Voir "Segmentation" dans le CR</a>
+                                </div>
+                            </td>
+                            <td>
+                                <strong>Acquis.</strong> L'algorithme de découpage dynamique empêche efficacement la saturation du buffer mémoire.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <h4>Synchronisation & Pont Transparent</h4>
+                                <p>Créer un "câble USB virtuel" et stabiliser le flux radio en évitant le balayage des fréquences Wi-Fi.</p>
+                            </td>
+                            <td>
+                                <p><strong>Technique :</strong> Verrouillage du Canal 1.</p>
+                                <p><strong>Réception :</strong> Écriture directe via <code>Serial.write</code>.</p>
+                            </td>
+                            <td>
+                                <img class="sae-image" src="image/esp_now.jpg" alt="Architecture Bridge Transparent" loading="lazy">
+                                <div style="margin-top: 8px;">
+                                    <a href="https://docs.google.com/document/d/1OQiuUx2VcA3hX84QEBgs2AEvuLtqKz96S_ynVlUfy5Y/edit?tab=t.0#heading=h.s5mdfe98ioue" class="resource-link" target="_blank">📄 Voir "Pont Transparent" dans le CR</a>
+                                </div>
+                            </td>
+                            <td>
+                                <strong>Fonctionnel.</strong> L'arrêt du "Channel Hopping" garantit un flux ininterrompu. Le logiciel Python traite les données sans voir la différence avec une liaison filaire.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="step-title">3. Intelligence Logicielle (Traitement)</h3>
+            <div class="sae-table-container">
+                <table class="sae-table">
+                    <thead>
+                        <tr>
+                            <th>Tâche à réaliser</th>
+                            <th>Ressource et matériel</th>
+                            <th>Trace (Architecture & Interface)</th>
+                            <th>Autoévaluation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <h4>Architecture Backend & Acquisition</h4>
+                                <p>Gérer le flux série (230 400 bauds) en arrière-plan et reconstruire mathématiquement les coins des murs masqués.</p>
+                            </td>
+                            <td>
+                                <p><strong>Langage :</strong> Python (Multi-threading).</p>
+                                <p><strong>Algo :</strong> Algèbre vectorielle (<code>find_intersection()</code>).</p>
+                                <p><strong>GUI Locale :</strong> Tkinter.</p>
+                            </td>
+                            <td>
+                                <img class="sae-image" src="image/QR_code.png" alt="Interface locale Tkinter avec QR Code" loading="lazy">
+                                <div style="margin-top: 8px;">
+                                    <a href="https://docs.google.com/document/d/1OQiuUx2VcA3hX84QEBgs2AEvuLtqKz96S_ynVlUfy5Y/edit?tab=t.oeiqazdrvg7o#heading=h.oi4btqjlip7" class="resource-link" target="_blank">📄 Voir "Backend & Acquisition" dans le CR</a>
+                                </div>
+                            </td>
+                            <td>
+                                <strong>Opérationnel.</strong> L'acquisition asynchrone par Thread empêche la perte de trames. L'interface Tkinter permet de relancer la connexion matérielle facilement en cas de coupure.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <h4>Communication Temps Réel</h4>
+                                <p>Transmettre les calculs géométriques au client web avec une latence quasi nulle.</p>
+                            </td>
+                            <td>
+                                <p><strong>Serveur :</strong> Flask.</p>
+                                <p><strong>Protocole :</strong> WebSocket via Flask-SocketIO.</p>
+                            </td>
+                            <td>
+                                <div style="margin-top: 8px;">
+                                    <a href="https://docs.google.com/document/d/1OQiuUx2VcA3hX84QEBgs2AEvuLtqKz96S_ynVlUfy5Y/edit?tab=t.oeiqazdrvg7o#heading=h.yamxh3oxi78h" class="resource-link" target="_blank">📄 Voir "Communication Temps Réel" dans le CR</a>
+                                </div>
+                            </td>
+                            <td>
+                                <strong>Validé.</strong> Contrairement aux requêtes HTTP classiques trop lentes, le canal bidirectionnel WebSocket "pousse" instantanément les milliers de points au navigateur de manière fluide.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <h4>Interface Client & Rendu Graphique</h4>
+                                <p>Afficher la cartographie de manière fluide et proposer une navigation tactile sur mobile/tablette.</p>
+                            </td>
+                            <td>
+                                <p><strong>Frontend :</strong> HTML5, JS.</p>
+                                <p><strong>Rendu :</strong> Canvas API.</p>
+                                <p><strong>Contrôles :</strong> Événements tactiles (Pan, Pinch-to-zoom).</p>
+                            </td>
+                            <td>
+                                <img class="sae-image" src="image/interface.png" alt="Interface Web Matrix Mode" loading="lazy">
+                                <div style="margin-top: 8px;">
+                                    <a href="https://docs.google.com/document/d/1OQiuUx2VcA3hX84QEBgs2AEvuLtqKz96S_ynVlUfy5Y/edit?tab=t.oeiqazdrvg7o#heading=h.75sv8a655cx" class="resource-link" target="_blank">📄 Voir "Interface Client" dans le CR</a>
+                                </div>
+                            </td>
+                            <td>
+                                <strong>Acquis.</strong> Le dessin direct dans le <code>&lt;canvas&gt;</code> évite les lourdeurs du DOM. Le design à haut contraste ("Matrix Mode") rend la lecture parfaite même dans des environnements très éclairés.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="step-title">4. Simulation et Robustesse (Fiabilité)</h3>
+            <div class="sae-table-container">
+                <table class="sae-table">
+                    <thead>
+                        <tr>
+                            <th>Tâche à réaliser</th>
+                            <th>Ressource et matériel</th>
+                            <th>Trace (Architecture & Code)</th>
+                            <th>Autoévaluation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <h4>Gestion des Déconnexions</h4>
+                                <p>Éviter le crash du serveur web en cas de perte de connexion du capteur ou du récepteur ESP32.</p>
+                            </td>
+                            <td>
+                                <p><strong>Langage :</strong> Python (Gestion des Exceptions).</p>
+                                <p><strong>Fonction :</strong> <code>reconnect_thread</code> via Tkinter.</p>
+                            </td>
+                            <td>
+                                <img class="sae-image" src="image/interface.jpg" alt="Gestion des exceptions et reconnexion" loading="lazy">
+                                <img class="sae-image" src="image/QR_code.png" alt="Interface locale Tkinter avec QR Code" loading="lazy">
+
+                                <div style="margin-top: 8px;">
+                                    <a href="https://docs.google.com/document/d/1OQiuUx2VcA3hX84QEBgs2AEvuLtqKz96S_ynVlUfy5Y/edit?tab=t.7bsgi948bufs#heading=h.l387n3wj8txt" class="resource-link" target="_blank">📄 Voir "Gestion des Déconnexions" dans le CR</a>
+                                </div>
+                            </td>
+                            <td>
+                                <strong>Opérationnel.</strong> La séparation stricte entre le serveur Flask et la lecture matérielle permet de tenter une reconnexion à chaud sans perdre les clients web connectés.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <h4>Mode Simulation Intégré (Failsafe)</h4>
+                                <p>Maintenir l'application et l'interface actives même en l'absence totale de matériel (pour le développement ou les démos).</p>
+                            </td>
+                            <td>
+                                <p><strong>Méthode :</strong> Générateur de flux virtuel.</p>
+                                <p><strong>Déclencheur :</strong> Paramètre <code>auto_sim=True</code>.</p>
+                            </td>
+                            <td>
+                                <img class="sae-image" src="image/mode_simulation.png" alt="Terminal affichant le mode Simulation" loading="lazy">
+                                <div style="margin-top: 8px;">
+                                    <a href="https://docs.google.com/document/d/1OQiuUx2VcA3hX84QEBgs2AEvuLtqKz96S_ynVlUfy5Y/edit?tab=t.7bsgi948bufs#heading=h.yk8ir8jmc84g" class="resource-link" target="_blank">📄 Voir "Mode Simulation" dans le CR</a>
+                                </div>
+                            </td>
+                            <td>
+                                <strong>Validé.</strong> Si aucun port série n'est détecté, le système bascule automatiquement sur les fausses trames LiDAR. L'interface graphique, les calculs et la socket WebSocket continuent de fonctionner parfaitement.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+
+
+            <section class="reflexive-analysis">
+                <h2>Analyse réflexive</h2>
+                
+                <div class="reflexive-section">
+                    <h3>Compétences techniques développées</h3>
+                    <p>
+                        Ce projet a été le point de convergence de mes 3 années de BUT. J'ai pu lier l'électronique de puissance (gestion batterie/MOSFET) 
+                        au développement logiciel haut niveau (Python/Web). La contrainte du temps réel m'a forcé à optimiser chaque étape : 
+                        du routage PCB pour éviter les parasites, jusqu'à l'envoi de données binaires (`struct`) pour alléger le réseau.
+                    </p>
+                </div>
+                
+                <div class="reflexive-section">
+                    <h3>Gestion des imprévus</h3>
+                    <p>
+                        L'erreur de pinout sur le MOSFET et les problèmes d'empreintes sur le PCB m'ont appris une leçon précieuse : 
+                        <strong>toujours vérifier le composant physique avant la conception numérique</strong>. Cependant, ma capacité à "hacker" 
+                        la carte (croisement des pattes, soudures manuelles) prouve que je comprends le fonctionnement interne des composants 
+                        et que je sais trouver des solutions fonctionnelles en situation de crise.
+                    </p>
+                </div>
+            </section>
+
+            <div class="documentation">
+                <h3 class="section-title">Documentation & Code</h3>
+                <div class="doc-links">
+                    <a href="doc\lidar\esp32_Lidar.zip" class="download-btn" target="_blank">📁 Code Source Complet</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p><span class="copy-text" onclick="copyText('axel.leonidas.grall@gmail.com', this)">axel.leonidas.grall@gmail.com</span></p>
+                <p><span class="copy-text" onclick="copyText('0614112382', this)">06 14 11 23 82</span></p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Réseaux</h3>
+                <a href="https://www.linkedin.com/in/axel-leonidas-grall-83ba62302" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="#" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Navigation</h3>
+                <a href="../../index.html">Accueil</a>
+                <a href="../../BUT1/but1.html">BUT1</a>
+                <a href="../../BUT2/but2.html">BUT2</a>
+                <a href="../../BUT3/but3.html">BUT3</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Axel Léonidas Grall - Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <div id="imageLightbox" class="lightbox-modal">
+        <span class="close-lightbox">&times;</span>
+        <img class="lightbox-content" id="lightbox-img" style="display:none;" alt="Agrandissement">
+        <video class="lightbox-content" id="lightbox-video" controls style="display:none;">
+            Votre navigateur ne supporte pas la vidéo.
+        </video>
+        <div id="lightbox-caption"></div>
+    </div>
+
+    <script src="SAE_lidar.js"></script>
+</body>
+</html>

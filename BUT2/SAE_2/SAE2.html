@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAE Capteur Cardiaque - Axel Léonidas Grall</title>
+    <link rel="stylesheet" href="capteur.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="../../image/L-logo.png">
+    <meta name="description" content="Projet de capteur cardiaque réalisé en BUT2 GEII">
+</head>
+<body>
+    <!-- Bannière avec navigation -->
+    <header class="banner">
+        <div class="banner-content">
+            <h1>SAE Capteur Cardiaque</h1>
+            <nav class="main-nav">
+                <a href="../../index.html">Accueil</a>
+                <a href="../../BUT1/but1.html">BUT1</a>
+                <a href="../../BUT2/but2.html">BUT2</a>
+                <a href="../../BUT3/but3.html">BUT3</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Section de contenu -->
+        <section class="sae-content">
+            <h2>Développement d'un système de mesure du rythme cardiaque</h2>
+            <p class="sae-description">
+                Ce projet consistait à concevoir un système de mesure du pouls utilisant un capteur PPG (Photopléthysmographie).
+                Le système comprend l'acquisition du signal, le filtrage des artefacts, la détection des pics R et l'affichage
+                de la fréquence cardiaque en temps réel sur une interface graphique.
+            </p>
+            
+            <div class="project-details">
+                <div class="detail-card">
+                    <h3>Spécifications techniques</h3>
+                    <ul>
+                        <li><strong>Plage de mesure :</strong> 40 à 200 battements/min</li>
+                        <li><strong>Précision :</strong> ±5%</li>
+                        <li><strong>Interface :</strong> affichage sur STM32</li>
+                        <li><strong>communication  :</strong> UART sans fil entre ATtiny85 et STM32</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-card">
+                    <h3>Composants principaux</h3>
+                    <ul>
+                        <li>ATtiny85</li>
+                        <li>Circuit de conditionnement du signal</li>
+                        <li>StM32f429-dicovery</li>
+                        <li>module émission/réception de linx technologies </li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 class="section-title">Étapes de réalisation</h3>
+            
+            
+<div class="sae-table-container">
+    <table class="sae-table">
+        <thead>
+            <tr>
+                <th>Tâche à réaliser</th>
+                <th>Ressource et matériel</th>
+                <th>Trace</th>
+                <th>Autoévaluation</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Conformité et sécurité -->
+            <tr>
+                <td>
+                    <h4>Validation réglementaire</h4>
+                    <p>- Tests sécurité électrique<br>- Vérification conformité CE<br>- Analyse RoHS</p>
+                </td>
+                <td>
+                    <p>Mégohmmètre 500V</p>
+                </td>
+                <td>
+                    <div class="download-links">
+                        <a href="../../BUT2/SAE_2/doc/Validation réglementaire.pdf" class="download-btn"> analyse de conformité </a>
+                    </div>
+                </td>
+                <td>plus long que compliqué</td>
+            </tr>
+
+            <!-- Analyse marché -->
+            <tr>
+                <td>
+                    <h4>Benchmark concurrentiel</h4>
+                    <p>- Analyse 10 capteurs<br>- Comparatif prix/fonctions<br>- Positionnement produit</p>
+                </td>
+                <td>
+                    <p>Étude marché</p>
+                    <p>Fiches techniques</p>
+                </td>
+                <td>
+                    <div class="download-links">
+                        <a href="../../BUT2/SAE_2/doc/analyse de la concurrence.pdf" class="download-btn"> analyse de la Concurrence</a>
+                    </div>
+                </td>
+                <td>plus long que compliqué </td>
+            </tr>
+
+            <!-- Simulation électronique -->
+            <tr>
+                <td>
+                    <h4>Simulation du conditionnement de signal</h4>
+                    <p>- Analyse photodiode NJL5513R<br>- Réponse en fréquence AOP<br>- Optimisation filtre passe-bas</p>
+                </td>
+                <td>
+                    <p>-LTspice</p>
+                    <p>-SimulIDE</p>
+                </td>
+                <td>
+                    <div class="download-links">
+                        <a href="../../BUT2/SAE_2/doc/leonidas grall axel Rapport simulIED (1).pdf" class="download-btn"> analyse Schéma électrique </a>
+                    </div>
+                </td>
+                <td>j'ai eu du mal a comprendre le schéma au début mais en posant des questions aux autres j'ai pu comprendre comment le circuit fonctionné  </td>
+            </tr>
+
+            <!-- Transmission sans fil -->
+            <tr>
+                <td>
+                    <h4>Intégration modules RF</h4>
+                    <p>- Configuration TXM-433-LR/RXM-433-LR<br>- Définition trames UART<br>- Tests portée</p>
+                </td>
+                <td>
+                    <p>-Modules Linx 433MHz</p>
+                    <p>-GBF double sortie</p>
+                    <p>-Oscilloscope numérique</p>
+                </td>
+                <td>
+                    <div class="download-links">
+                        <a href="../../BUT2/SAE_2/doc/Rapport vérification Tx_Rx leonidas grall axel (1).pdf" class="download-btn"> analyse module tx/rx  </a>
+                    </div>
+                </td>
+                <td>plus tot simple a faire car il suffisait de suivre les étapes donné par le professeur dans sont document de </td>
+            </tr>
+
+            <!-- code ATtiny-->
+            <tr>
+                <td>
+                    <h4>programmation de l'ATtiny85</h4>
+                    <p>- récupérer les donné du capteur cardiaque <br>- les convertires en BPM<br>- faire la communication UART</p>
+                </td>
+                <td>
+                    <p>- ATtiny85/code vision AVR</p>
+                    <p>ou/et</p>
+                    <p>- simulIED</p>
+                </td>
+                <td>
+                    <div class="download-links">
+                        <a href="../../BUT2/SAE_2/doc/programmation_ATtiny85.zip" class="download-btn"> fichier programmation de l'ATtiny </a>
+                    </div>
+                </td>
+                <td>j'ai plutot bien reussie a faire la creation de la trame mais la partie pour récupérer la donné sur l'un des pin de l'ATtiny me pose problème (cette partie n'est pas terminer pour le moment)</td>
+            </tr>
+
+                        <!-- code ATtiny-->
+            <tr>
+                <td>
+                    <h4>PCB carte Attiny + modules d'émission de la trame </h4>
+                    <p>- récupérer les donné du capteur cardiaque <br>- les convertires en BPM<br>- faire la communication UART</p>
+                </td>
+                <td>
+                    <p>- kicad</p>
+                    <p>- ATtiny85</p>
+                    <p>- module de transmission </p>
+                    <p>- Composants électronique de l'iut</p>
+                </td>
+                <td>
+                    <div class="download-links">
+                        <a href="../../BUT2/SAE_2/doc/programmation_ATtiny85.zip" class="download-btn"> fichier kicad (non disponible)</a>
+                        <p>(non réaliser pour le moment)</p>
+                    </div>
+                </td>
+                <td> ... </td>
+            </tr>
+
+        </tbody>
+    </table>
+</div>
+
+    <div class="sae-table-container">
+                        <table class="sae-table">
+                            <thead>
+                                <tr>
+                                    <th>Tâche à réaliser</th>
+                                    <th>Ressource et matériel</th>
+                                    <th>Trace</th>
+                                    <th>Autoévaluation</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Partie Réception/UART -->
+                                <tr>
+                                    <td>
+                                        <h4>Réception et traitement UART</h4>
+                                        <p>- Implémentation de la communication UART<br>- Vérification des IDs de trame<br>- Concaténation des bits (LSB/MSB)</p>
+                                    </td>
+                                    <td>
+                                        <p>STM32F429 Discovery</p>
+                                        <p>Module RXM-433-LR</p>
+                                        <p>Oscilloscope pour tests</p>
+                                    </td>
+                                    <td>
+                                        <p>- Réception opérationnelle des trames</p>
+                                        <p>- Protocole de trame implémenté :</p>
+                                        <pre>[START][ID][D0-D7][PB][STOP]</pre>
+                                        <p>- Vérification des IDs fonctionnelle</p>
+                                    </td>
+                                    <td>cette partie n'a pas été réaliser par moi mais j'ai quand même passer beaucoup de temps a comprendre le code et a le modifier pour l'intégration avec l'affichage </td>
+                                </tr>
+
+                                <!-- Partie Conversion -->
+                                <tr>
+                                    <td>
+                                        <h4>Conversion des données</h4>
+                                        <p>Transformation du signale en BPM</p>
+                                    </td>
+                                    <td>
+                                        <p>cours de début de SAE</p>
+                                    </td>
+                                    <td>
+                                        <p>- Conversion trame UART reçu en  BPM </p>
+                                        <p>- Comparaison avec données simulées</p>
+
+                                        <a href="../SAE_2/image/debug_send.jpg">
+                                            <img class="sae-image" src="../SAE_2/image/debug_send.jpg" alt="Capture interface">
+                                        </a>
+
+                                        <a href="../SAE_2/image/debug_reçu.jpg">
+                                            <img class="sae-image" src="../SAE_2/image/debug_reçu.jpg" alt="Capture interface">
+                                        </a>
+
+                                    </td>
+                                    <td>assez simple car il ressemble a celle de la partie ATtiny</td>
+                                </tr>
+
+                                <!-- Partie Interface -->
+                                <tr>
+                                    <td>
+                                        <h4>Interface utilisateur</h4>
+                                        <p>- Design de l'interface<br>- Affichage des mesures<br>- Gestion des historiques</p>
+                                    </td>
+                                    <td>
+                                        <p>STM32CubeIDE</p>
+                                        <p>TouchGFX (abandonné)</p>
+                                        <p>Solution alternative (plus basique)</p>
+                                    </td>
+                                    <td>
+                                        <p>- 3 pages implémentées :</p>
+                                        <ul>
+
+                                            <li>Principale (affichage BPM)</li><li>Historique</li>
+                                        <a href="../SAE_2/image/bpm_affichage.jpg">
+                                            <img class="sae-image" src="../SAE_2/image/bpm_affichage.jpg" alt="Capture interface">
+                                        </a>
+
+                                        <a href="../SAE_2/image/historique.jpg">
+                                            <img class="sae-image" src="../SAE_2/image/historique.jpg" alt="Capture interface">
+                                        </a>
+
+                                            <li>2 pages debug  </li>
+                                        <a href="../SAE_2/image/debug_reçu.jpg">
+                                            <img class="sae-image" src="../SAE_2/image/debug_reçu.jpg" alt="Capture interface">
+                                        </a>
+                                        <a href="../SAE_2/image/debug_send.jpg">
+                                            <img class="sae-image" src="../SAE_2/image/debug_send.jpg" alt="Capture interface">
+                                        </a>
+
+
+                                        </ul>
+                                    </td>
+                                    <td>Interface basique fonctionnelle, c'est moi qui est entièrement fait cette partie qui était trop compliqué a réaliser avec TouchGFX dans le temp impartie. la deuxième méthode étant plus simple j'ai pu réaliser une interface fonctionnelle</td>
+                                </tr>
+                    
+                                <!-- Partie Intégration -->
+                                <tr>
+                                    <td>
+                                        <h4>Intégration système</h4>
+                                        <p>- Liaison UART avec Interface<br>- Affichage dynamique<br>- Gestion des boutons</p>
+                                    </td>
+                                    <td>
+                                        <p>STM32F429</p>
+                                        <p>Code final</p>
+                                        <p>Bibliothèques graphiques</p>
+                                    </td>
+                                    <td>
+                                        <p>- Affichage dynamique des valeurs</p>
+                                        <p>- Boutons fonctionnels (Start/Stop, Save)</p>
+                                        <div class="download-links">
+                                            <a href="../SAE_2/doc/TEST_SAE4_DMA.zip" class="download-btn">Code source</a>
+                                        </div>
+                                    </td>
+                                    <td>partie assez compliqué car j'ai rencontré plein de petit bug lier a des configuration de CubeMX différent entre l'interface et la liaison UART</td>
+                                </tr>
+
+                                <!-- Partie Tests -->
+                                <tr>
+                                    <td>
+                                        <h4>Validation et tests</h4>
+                                        <p>- Tests de précision<br>- Vérification transmission<br>- Calibration finale</p>
+                                    </td>
+                                    <td>
+                                        <p>Oscilloscope</p>
+                                        <p>capteur fournie par le prof</p>
+                                    </td>
+                                    <td>
+                                        <p>- Résultats des tests :</p>
+                                        <p>(pas encore réaliser)</p>
+                                    </td>
+                                    <td>...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+<section class="reflexive-analysis">
+    <h2>Analyse réflexive</h2>
+    
+    <div class="reflexive-section">
+        <h3>Acquis techniques</h3>
+        <p>
+            Ce projet m'a permis d'acquérir des compétences concrètes dans plusieurs domaines :
+            <ul>
+                <li><strong>Traitement du signal</strong> : J'ai appris à concevoir et optimiser des filtres pour extraire le signal cardiaque du bruit, notamment en utilisant des filtres passe-bas et passe-haut</li>
+                <li><strong>Communication sans fil</strong> : La mise en œuvre des modules RF Linx Technologies m'a fait découvrir les spécificités des transmissions UART </li>
+                <li><strong>Programmation embarquée</strong> : J'ai approfondi ma maîtrise de la programmation sur microcontrôleurs (ATtiny85 et STM32) avec des contraintes de ressources</li>
+            </ul>
+        </p>
+    </div>
+    
+    <div class="reflexive-section">
+        <h3>Difficultés rencontrées</h3>
+        <p>
+            Plusieurs défis techniques ont jalonné ce projet :
+            <ul>
+                <li><strong>Synchronisation UART</strong> : La gestion des délais entre l'émission et la réception des trames a nécessité de nombreux ajustements</li>
+                <li><strong>Interface graphique</strong> : L'abandon de TouchGFX pour une solution plus légère fut un choix difficile mais nécessaire pour respecter les délais</li>
+                <li><strong>Débogage matériel</strong> : L'absence de port série sur l'ATtiny85 a rendu le débogage particulièrement complexe</li>
+            </ul>
+        </p>
+    </div>
+
+<p> malgrés le fait que le projet ne soit pas encore fini je suis plutot satisfait de ce que mon groupe à réaliser pour le moment et j'ai certe pas tout réaliser mais j'ai quand même chercher a comprendre tous ce qui avait été fait</p>
+</section>
+
+            <div class="documentation">
+                <h3 class="section-title">Documentation complète</h3>
+                <div class="doc-links">
+                    <a href="../../BUT2/SAE_2/doc/sujet.pdf" class="download-btn">📋 sujet </a>
+                    <a href="../../BUT2/SAE_2/doc/Compte_Rendu.pdf" class="download-btn">📄 Rapport complet (PDF) - non disponible</a>
+                    <a href="../../BUT2/SAE_2/doc/presentation.pptx" class="download-btn">📊 Présentation (PPTX)</a>
+                    <a href="../../BUT2/SAE_2/doc/SAE_cardiomètre.zip" class="download-btn">📁 code final (ZIP) - non disponible</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p><span class="copy-text" onclick="copyText('axel.leonidas.grall@gmail.com', this)">axel.leonidas.grall@gmail.com</span></p>
+                <p><span class="copy-text" onclick="copyText('0614112382', this)">06 14 11 23 82</span></p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Réseaux</h3>
+                <a href="https://www.linkedin.com/in/axel-leonidas-grall-83ba62302" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/votreprofil" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Navigation</h3>
+                <a href="../../index.html">Accueil</a>
+                <a href="../../BUT1/but1.html">BUT1</a>
+                <a href="../../BUT2/but2.html">BUT2</a>
+                <a href="../../BUT3/but3.html">BUT3</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Axel Léonidas Grall - Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <script src="capteur.js"></script>
+</body>
+</html>

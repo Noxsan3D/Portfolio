@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Portfolio de Axel Léonidas Grall, étudiant en GEII à l'IUT d'Angoulême">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Axel Léonidas Grall</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="image/L-logo.png">
+</head>
+<body>
+    <!-- Bannière avec navigation -->
+    <header class="banner">
+        <div class="banner-content">
+            <h1>Portfolio</h1>
+            <nav class="main-nav">
+                <a href="index.html" class="active">Accueil</a>
+                <a href="BUT1/but1.html">BUT1</a>
+                <a href="BUT2/but2.html">BUT2</a>
+                <a href="BUT3/but3.html">BUT3</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Section Profil -->
+    <main class="container">
+        <section class="profile-section">
+            <div class="profile-pic-container">
+                <img src="image/image-Photoroom (1).png" alt="Photo de Léonidas" class="profile-pic">
+                <h2>Léonidas Grall Axel</h2>
+                <p class="subtitle">Étudiant en 2ème année de GEII</p>
+            </div>
+
+            <div class="about-section">
+                <h2>À propos de moi</h2>
+                <div class="about-content">
+                    <p>Passionné par les nouvelles technologies, je suis étudiant en première année de GEII (Génie Électrique et Informatique Industrielle) à l'IUT d'Angoulême. Mes centres d'intérêt incluent le développement logiciel, l'électronique embarquée et la création numérique.</p>
+                    
+                    <div class="cv-buttons">
+                        <a href="doc/CV Leonidas Grall Axel.pdf" target="_blank" class="cv-button">📄 CV Français</a>
+                        <a href="doc/CV Leonidas Grall Axel (anglais).pdf" target="_blank" class="cv-button">📄 CV Anglais</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section IUT -->
+        <section class="iut-section">
+            <div class="iut-text">
+                <h2>IUT d'Angoulême</h2>
+                <p>L'Institut Universitaire de Technologie (IUT) d'Angoulême propose des formations professionnalisantes dans les domaines de l'industrie et des services. Depuis 2021, il délivre le Bachelor Universitaire de Technologie (B.U.T.), diplôme de référence des IUT.</p>
+            </div>
+            <div class="iut-map" id="map"></div>
+        </section>
+
+        <!-- Section Formation -->
+        <section class="formation-section">
+            <h2>Formation GEII</h2>
+            <p>La formation GEII (Génie Électrique et Informatique Industrielle) allie électrotechnique, électronique, informatique et automatique. Elle prépare aux métiers de technicien de maintenance, ingénieur en automatisme ou chef de projet dans divers secteurs industriels.</p>
+            <a href="doc/COMPETENCES BUT ESE.pdf" target="_blank" class="competence-btn">📜 Référentiel de compétences</a>
+        </section>
+
+        <!-- Années de BUT -->
+        <section class="years-section">
+            <h2>Années de BUT :</h2>
+            <div class="year-cards">
+                <a href="BUT1/but1.html" class="year-card but1">
+                    <div class="card-content">
+                        <h3>BUT 1</h3>
+                        <p>mes projets de première année</p>
+                    </div>
+                </a>
+                <a href="BUT2/but2.html" class="year-card but2">
+                    <div class="card-content">
+                        <h3>BUT 2</h3>
+                        <p>mes projets de deuxième année</p>
+                    </div>
+                </a>
+                <a href="BUT3/but3.html" class="year-card but3">
+                    <div class="card-content">
+                        <h3>BUT 3</h3>
+                        <p>mes projets de troisième année</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p><span class="copy-text" onclick="copyText('axel.leonidas.grall@gmail.com')">axel.leonidas.grall@gmail.com</span></p>
+                <p><span class="copy-text" onclick="copyText('0614112382')">06 14 11 23 82</span></p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Réseaux</h3>
+                <a href="https://www.linkedin.com/in/axel-leonidas-grall-83ba62302" target="_blank">LinkedIn</a>
+                <a href="https://github.com/Noxsan3D" target="_blank">GitHub</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Navigation</h3>
+                <a href="index.html">Accueil</a>
+                <a href="BUT1/but1.html">BUT1</a>
+                <a href="BUT2/but2.html">BUT2</a>
+                <a href="BUT3/but3.html">BUT3</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Axel Léonidas Grall - Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</body>
+</html>

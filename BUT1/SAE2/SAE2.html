@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAE2 - Réalisation d'un sonomètre</title>
+    <link rel="stylesheet" href="SAE2.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="../../image/L-logo.png">
+</head>
+<body>
+    <!-- Bannière avec navigation -->
+    <header class="banner">
+        <div class="banner-content">
+            <h1>SAE 2</h1>
+            <nav class="main-nav">
+                <a href="../../index.html">Accueil</a>
+                <a href="../../BUT1/but1.html">BUT1</a>
+                <a href="../../BUT2/but2.html">BUT2</a>
+                <a href="../../BUT3/but3.html">BUT3</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Section de contenu -->
+        <section class="sae-content">
+            <h2>Réalisation d'un sonomètre</h2>
+            <p class="sae-description">
+                Ce projet combine des aspects électroniques et informatiques pour mesurer les niveaux sonores à l'aide d'un système de LED tricolores (vert=faible, jaune=modéré, rouge=élevé).
+                Les résultats sont également affichés sur une application Python spécialement développée pour ce projet.
+            </p>
+            
+            <div class="sae-table-container">
+                <table class="sae-table">
+                    <thead>
+                        <tr>
+                            <th>Tâche à réaliser</th>
+                            <th>Ressources et matériel</th>
+                            <th>Traces</th>
+                            <th>Autoévaluation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Partie Carte Électronique -->
+                        <tr class="section-title">
+                            <td colspan="4"><h3>Réalisation de la carte</h3></td>
+                        </tr>
+                        
+                        <tr>
+                            <td>
+                                <h4>Schéma électronique</h4>
+                                <p>Reproduire le schéma donné sur KiCad</p>
+                            </td>
+                            <td>
+                                Cours sur KiCad<br>
+                                Laurent Maxime<br>
+                                Logiciel KiCad
+                            </td>
+                            <td>
+                                <p>Schématique KiCad :</p>
+                                <a href="../../BUT1/SAE2/image/shematique.png" target="_blank">
+                                    <img class="sae-image" src="../../BUT1/SAE2/image/shematique.png" alt="Schéma électronique" loading="lazy">
+                                </a>
+                            </td>
+                            <td>Pas de difficultés (schéma fourni)</td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <h4>Circuit imprimé</h4>
+                                <p>Placement des composants et routage des pistes</p>
+                            </td>
+                            <td>
+                                Cours sur KiCad<br>
+                                Laurent Maxime<br>
+                                Logiciel KiCad
+                            </td>
+                            <td>
+                                <p>PCB KiCad :</p>
+                                <a href="../../BUT1/SAE2/image/PCB.png" target="_blank">
+                                    <img class="sae-image" src="../../BUT1/SAE2/image/PCB.png" alt="Circuit imprimé" loading="lazy">
+                                </a>
+                            </td>
+                            <td>Partie la plus longue (problèmes de routage)</td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <h4>Soudure des composants</h4>
+                                <p>Assemblage de la carte électronique</p>
+                            </td>
+                            <td>
+                                Matériel salle 202<br>
+                                Laurent Maxime
+                            </td>
+                            <td>
+                                <p>Carte soudée :</p>
+                                <a href="../../BUT1/SAE2/image/carte-soudure.png" target="_blank">
+                                    <img class="sae-image" src="../../BUT1/SAE2/image/carte-soudure.png" alt="Carte soudée" loading="lazy">
+                                </a>
+                            </td>
+                            <td>Soudure délicate (pins rapprochés)</td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <h4>Tests de fonctionnement</h4>
+                                <p>Vérification électrique et test des LED</p>
+                            </td>
+                            <td>Matériel salle 202</td>
+                            <td>...</td>
+                            <td>Quelques courts-circuits à corriger</td>
+                        </tr>
+
+                        <!-- Partie Application -->
+                        <tr class="section-title">
+                            <td colspan="4"><h3>Réalisation de l'application</h3></td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <h4>Interface graphique</h4>
+                                <p>Conception de l'interface utilisateur</p>
+                            </td>
+                            <td>
+                                Cours Python - Cédric Vergnerie<br>
+                                Visual Studio Code
+                            </td>
+                            <td>
+                                <p>Interface logicielle :</p>
+                                <a href="../../BUT1/SAE2/image/interface application.png" target="_blank">
+                                    <img class="sae-image" src="../../BUT1/SAE2/image/interface application.png" alt="Interface logicielle" loading="lazy">
+                                </a>
+                                <div class="download-links">
+                                    <a href="../../BUT1/SAE2/doc/interface.py" class="download-btn">Code interface</a>
+                                </div>
+                            </td>
+                            <td>Partie la plus simple</td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <h4>Simulation de trames</h4>
+                                <p>Génération de données sonores simulées</p>
+                            </td>
+                            <td>
+                                Cours Python - Cédric Vergnerie<br>
+                                Visual Studio Code
+                            </td>
+                            <td>
+                                <p>Trames générées :</p>
+                                <a href="../../BUT1/SAE2/image/donnée générer.png" target="_blank">
+                                    <img class="sae-image" src="../../BUT1/SAE2/image/donnée générer.png" alt="Trames simulées" loading="lazy">
+                                </a>
+                                <div class="download-links">
+                                    <a href="../../BUT1/SAE2/doc/interface avec simulation.py" class="download-btn">Code avec simulation</a>
+                                </div>
+                            </td>
+                            <td>Complexe (manque d'expérience)</td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <h4>Visualisation des niveaux</h4>
+                                <p>Affichage des LED virtuelles selon le niveau sonore</p>
+                            </td>
+                            <td>
+                                Cours Python - Cédric Vergnerie<br>
+                                Visual Studio Code
+                            </td>
+                            <td>
+                                <p>Interface avec simulation :</p>
+                                <a href="../../BUT1/SAE2/image/interface application+generateur.png" target="_blank">
+                                    <img class="sae-image" src="../../BUT1/SAE2/image/interface application+generateur.png" alt="Interface avec simulation" loading="lazy">
+                                </a>
+                            </td>
+                            <td>Difficultés importantes</td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <h4>Connexion à la carte</h4>
+                                <p>Communication avec la STM32 via USB</p>
+                            </td>
+                            <td>
+                                Carte STM32<br>
+                                Sonomètre réalisé<br>
+                                Logiciel développé
+                            </td>
+                            <td>
+                                <p>Application finale :</p>
+                                <a href="../../BUT1/SAE2/image/application final.png" target="_blank">
+                                    <img class="sae-image" src="../../BUT1/SAE2/image/application final.png" alt="Application finale" loading="lazy">
+                                </a>
+                                <div class="download-links">
+                                    <a href="../../BUT1/SAE2/doc/code complet.py" class="download-btn">Code complet</a>
+                                </div>
+                            </td>
+                            <td>Partie la plus complexe (problèmes de port USB)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <section class="reflexive-analysis">
+                <h2>Analyse réflexive</h2>
+                <p>
+                    Une SAE que j'ai bien aimé réaliser avec des parties simples et des parties plus compliquées qui m'ont bien fait galérer.
+                    Si la création de l'interface et la création de la carte furent accessibles, la récupération de trames exigea des recherches approfondies sur le codage en Python que je ne maîtrisais pas bien.
+                </p>
+                <p>
+                    Ce projet a été l'occasion de développer nos compétences en programmation Python et de faire nos premiers pas avec une carte STM32.
+                    Il nous a également permis de comprendre les interactions entre le programme et le sonomètre.
+                </p>
+                <p>
+                    Nous sommes fiers d'avoir atteint l'objectif fixé. Le seul regret est de ne pas avoir pu corriger quelques petits bugs résiduels.
+                </p>
+            </section>
+        </section>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p><span class="copy-text" onclick="copyText('axel.leonidas.grall@gmail.com')">axel.leonidas.grall@gmail.com</span></p>
+                <p><span class="copy-text" onclick="copyText('0614112382')">06 14 11 23 82</span></p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Réseaux</h3>
+                <a href="https://www.linkedin.com/in/axel-leonidas-grall-83ba62302" target="_blank">LinkedIn</a>
+                <a href="https://github.com/Noxsan3D" target="_blank">GitHub</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Navigation</h3>
+                <a href="../../index.html">Accueil</a>
+                <a href="../../BUT1/but1.html">BUT1</a>
+                <a href="../../BUT2/but2.html">BUT2</a>
+                <a href="../../BUT3/but3.html">BUT3</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Axel Léonidas Grall - Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <script src="SAE2.js"></script>
+</body>
+</html>

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAE Voltmètre - Axel Léonidas Grall</title>
+    <link rel="stylesheet" href="voltmetre.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="../../image/L-logo.png">
+    <meta name="description" content="Projet de voltmètre numérique réalisé en BUT2 GEII">
+</head>
+<body>
+    <!-- Bannière avec navigation -->
+    <header class="banner">
+        <div class="banner-content">
+            <h1>SAE Voltmètre</h1>
+            <nav class="main-nav">
+                <a href="../../index.html">Accueil</a>
+                <a href="../../BUT1/but1.html">BUT1</a>
+                <a href="../../BUT2/but2.html">BUT2</a>
+                <a href="../../BUT3/but3.html">BUT3</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Section de contenu -->
+        <section class="sae-content">
+            <h2>Conception d'un voltmètre numérique</h2>
+            <p class="sae-description">
+                Ce projet consistait à concevoir et réaliser un voltmètre numérique capable de mesurer des tensions continues 
+                de 0 à 14V avec une précision de ±0.5%. Le système intègre une attiny85 pour la récupération de la tension et la pour la transmission SPI ET UN microcontrôleur STM32 pour le traitement du signal après reception, 
+                un circuit de conditionnement analogique et un afficheur LCD pour la visualisation des mesures.
+            </p>
+            
+            <div class="project-details">
+                <div class="detail-card">
+                    <h3>Spécifications techniques</h3>
+                    <ul>
+                        <li><strong>Plage de mesure :</strong> 0 à 14V DC</li>
+                        <li><strong>Précision :</strong> ±0.5%</li>
+                        <li><strong>Résolution :</strong> 10mV</li>
+                        <li><strong>Alimentation :</strong> 5V USB</li>
+                        <li><strong>Affichage :</strong> LCD 240x320 pixels</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-card">
+                    <h3>Composants principaux</h3>
+                    <ul>
+                        <li>STM32F429-discovery</li>
+                        <li>ATtiny85</li>
+                        <li>Convertisseur Analogique-Numérique 12 bits</li>
+                        <li>Diviseur de tension de précision</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 class="section-title">Étapes de réalisation</h3>
+            
+            <div class="sae-table-container">
+                <table class="sae-table">
+                    <thead>
+                            <th>partie ATtiny85 </th>
+                        <tr>
+                            <th>Tâche à réaliser</th>
+                            <th>Ressource et matériel</th>
+                            <th>Trace</th>
+                            <th>Autoévaluation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Ligne 1  -->
+                        <tr>
+                            <td>
+                                <h4>création d'une carte de programmation</h4>
+                                <p>création d'un pcb pour codé une attiny85 </p>
+                            </td>
+                            <td>
+                                <p>ATtiny85</p>
+                                <p>Kicad</p>
+                                <p>cours de première année</p>
+                            </td>
+                            <td>
+                                <p>carte de programmation ATtiny85</p>
+                                <a href="../../BUT2/SAE_1/image/carte_prog.jpg" target="_blank">
+                                    <img class="sae-image2" src="../../BUT2/SAE_1/image/carte_prog.jpg" alt="PCB" loading="lazy">
+                                </a>
+                               <a href="../../BUT2/SAE_1/image/carte_programmation.jpg" target="_blank">
+                                    <img class="sae-image2" src="../../BUT2/SAE_1/image/carte_programmation.jpg" alt="PCB" loading="lazy">
+                                </a>
+                            </td>
+                            <td>assez simple avec les précédents projet</td>
+                        </tr>
+                        <!-- Ligne 2 -->
+                        <tr>
+                            <td>
+                                <h4>programmation de l'ATtiny85</h4>
+                                <p>récupérer le signale, la convertir en tension et la transmettre via une liaison SPI</p>
+                            </td>
+                            <td>
+                                <p>ATtiny85</p>
+                                <p>CodeVisionAVR</p>
+                                <p>cours de SAE et d'informatique </p>
+                            </td>
+                            <td>
+                                <p>Code :</p>
+                                <div class="download-links">
+                                    <a href="../../BUT2/SAE_1/doc/Bon_codes.zip" class="download-btn">code</a>
+                                </div>
+                            </td>
+                            <td>Configuration maîtrisée après quelques essais</td>
+                        </tr>
+                        
+                        <!-- Ligne 3 -->
+                        <tr>
+                            <td>
+                                <h4>Transfert du programme vers l'ATtiny</h4>
+                                <p>Utilisation de USBasp et avrdude</p>
+                            </td>
+                            <td>
+                                <p>Programmeur USBasp</p>
+                                <p>Zadig (drivers)</p>
+                                <p>Document: "Chargement Programme attiny85"</p>
+                            </td>
+                            <td>
+                                <p>Commande avrdude :</p>
+                                <pre>C:\avrdude\avrdude.exe -c usbasp -p t85 –U flash:w:C:\attiny\Bon_codes\Debug\Exe\Code_mcp3201.hex -F</pre>
+                                <p>exemple de de CMD</p>
+                                <a href="../../BUT2/SAE_1/image/transfert.png" target="_blank">
+                                    <img class="sae-image" src="../../BUT2/SAE_1/image/transfert.png" alt="Processus de programmation" loading="lazy">
+                                </a>
+                            </td>
+                            <td>Difficultés initiales avec les drivers résolues</td>
+                        </tr>
+                    </tbody>
+
+                    <thead>
+                            <th>partie STM32F429</th>
+                        <tr>
+                            <th>Tâche à réaliser</th>
+                            <th>Ressource et matériel</th>
+                            <th>Trace</th>
+                            <th>Autoévaluation</th>
+                        </tr>
+                    </thead>
+
+
+
+                    <tbody>
+                        <!-- Ligne 1  -->
+                        <tr>
+                            <td>
+                                <h4>Création d’un fond sur Inkscape</h4>
+                                <p>créer une interface utilisateur compréhensible et pratique</p>
+                            </td>
+                            <td>
+                                <p>inkscape, écran</p>
+                                <p>TP d'informatique</p>
+                            </td>
+                            <td>
+                                <p>interface :</p>
+                                 <a href="../../BUT2/SAE_1/image/fond_ecran.png" target="_blank">
+                                    <img class="sae-image" src="../../BUT2/SAE_1/image/fond_ecran.png" alt="fond ecran" loading="lazy">
+                                </a>                               
+                            </td>
+                            <td>pas de dificulté rencontré.</p>
+                            <p>j'ai juste suivie le TP qu'on avait fait en informatique </td>
+                        </tr>
+
+                        <!-- Ligne 2  -->
+                        <tr>
+                            <td>
+                                <h4>Conversion image pour STM32</h4>
+                                <p>il faut convertire l'image créer en ".h" pour pouvoire l'intégrer au code et pouvoir afficher l'image</p>
+                            </td>
+                            <td>
+                                <p>-Lcd-image-Converter</p>
+                                <p>-TP d'informatique</p>
+                            </td>
+                            <td>
+                                <p>interface logiciel inkscape :</p>
+                                <a href="../../BUT2/SAE_1/image/lcd-converter.png" target="_blank">
+                                    <img class="sae-image" src="../../BUT2/SAE_1/image/lcd-converter.png" alt="lcd converter" loading="lazy">
+                                </a>
+
+                                <div class="download-links">
+                                    <a href="../../BUT2/SAE_1/doc/fond_ecran.h" target="_blank" class="sae-image">fichier .h de l'image</a>
+                                </div>
+                            </td>
+                            <td>pas de dificulté rencontré.</p>
+                            <p>pareil que pour l'etape précédente</td>
+                        </tr>
+
+                        <!-- Ligne 3  -->
+                        <tr>
+                            <td>
+                                <h4>Intégration de l’image dans cubeIDE</h4>
+                                <p>intégration du .h dans le fichier main.c</p>
+                            </td>
+                            <td>
+                                <p>STM32CubeIDE</p>
+                                <p>STM32F429-discovery</p>
+                                <p>TP d'informatique</p>
+                            </td>
+                            <td>
+                                <p>partie intégration fond-ecran.h :</p>
+                                <a href="../../BUT2/SAE_1/image/intégration.png" target="_blank">
+                                    <img class="sae-image" src="../../BUT2/SAE_1/image/intégration.png" alt="intégration" loading="lazy">
+                                </a>
+                                <p>affichage de l'image avec copybuffer :</p>
+                                <a href="../../BUT2/SAE_1/image/copybuffer.png" target="_blank">
+                                    <img class="sae-image" src="../../BUT2/SAE_1/image/copybuffer.png" alt="copybuffer" loading="lazy">
+                                </a>
+                                <p>affichage sur stm32 :</p>
+                                <a href="../../BUT2/SAE_1/image/stm32_affichage.png" target="_blank">
+                                    <img class="sae-image2" src="../../BUT2/SAE_1/image/stm32_affichage.png" alt="affichage stm32" loading="lazy">
+                                </a>
+                            </td>
+                            <td>pas de dificulté rencontré.</p>
+                            <p>pareil que pour l'etape précédente</td>
+                        </tr>
+
+                        <!-- Ligne 4  -->
+                        <tr>
+                            <td>
+                                <h4>Mise en place boutons (SAVE, START/STOP, ERASE)</h4>
+                                <p>ensuite j'ai intégrer des zones cliquables aux endroit où il y a des boutons sur l'image de fond créer précédement pour pouvoir démarrer/arreter la mesure et un système d'historique avec un bouton pour sauvegarder et supprimer des donnnées</p>
+                            </td>
+                            <td>
+                                <p>STM32CubeIDE</p>
+                                <p>STM32F429-discovery</p>
+                                <p>TP d'informatique</p>
+                            </td>
+                            <td>
+                                <p>position des bouton  :</p>
+                                <a href="../../BUT2/SAE_1/image/position_bouton.png" target="_blank">
+                                    <img class="sae-image" src="../../BUT2/SAE_1/image/position_bouton.png" alt="pose bouton" loading="lazy">
+                                </a>
+
+                                <p>partie start et stop :</p>
+                                <a href="../../BUT2/SAE_1/image/verification_appuie.png" target="_blank">
+                                    <img class="sae-image" src="../../BUT2/SAE_1/image/verification_appuie.png" alt="start/stop" loading="lazy">
+                                </a>
+
+                                <p>partie historique :</p>
+                                <a href="../../BUT2/SAE_1/image/historique.png" target="_blank">
+                                    <img class="sae-image" src="../../BUT2/SAE_1/image/historique.png" alt="historique" loading="lazy">
+                                </a>
+                            </td>
+                            <td>pas de dificulté rencontré.</p>
+                            <p>pareil que pour l'etape précédente</td>
+                        </tr>
+
+                        <!-- Ligne 5 -->
+                        <tr>
+                            <td>
+                                <h4>Programmation SPI sur STM32CubeIDE</h4>
+                                <p>maintenant il faut programmer la liaison spi afin de recevoire les donné de l'ATtiny85. on commencera par faire la configuration SPI sur MXcubeIDE </p>
+                            </td>
+                            <td>
+                                <p>STM32CubeIDE</p>
+                                <p>STM32F429-discovery</p>
+                                <p>TP d'informatique</p>
+                            </td>
+                            <td>
+                                <p>connection des pin entre l'ATtiny et la STM32   :</p>
+                                <a href="../../BUT2/SAE_1/image/cablage.png" target="_blank">
+                                    <img class="sae-image" src="../../BUT2/SAE_1/image/cablage.png" alt="cablage" loading="lazy">
+                                </a>
+
+                                <p>partie code récupération donnée via SPI5 :</p>
+                                <a href="../../BUT2/SAE_1/image/cablage.png" target="_blank">
+                                    <img class="sae-image" src="../../BUT2/SAE_1/image/cablage.png" alt="cablage" loading="lazy">
+                                </a>
+
+                            </td>
+                            <td>je n'ai pas réaliser cette partie mais j'y ai participer afin de pouvoir comprendre toute les partie du projet et donné un avis extérrieur. A la fin du projet j'ai comprit comment réaliser une liaison SPI </td>
+                            
+                        </tr>
+
+
+                        <!-- Ligne 6 -->
+                        <tr>
+                            <td>
+                                <h4>Traitement et affichage des données SPI</h4>
+                                <p>après avoir reçu les données il faut les traiter donc convertir le signale reçu en tension pour ensuite l'afficher </p>
+                            </td>
+                            <td>
+                                <p>STM32CubeIDE</p>
+                                <p>STM32F429-discovery</p>
+                                <p>TP d'informatique</p>
+                            </td>
+                            <td>
+                                <p>affichage tension en volt :</p>
+                                <a href="../../BUT2/SAE_1/image/convertion.png" target="_blank">
+                                    <img class="sae-image" src="../../BUT2/SAE_1/image/convertion.png" alt="convertion signal" loading="lazy">
+                                </a>
+
+                            <td>pas de grosse dificulté rencontré </td>
+
+                        <!-- Ligne 7 -->
+                        <tr>
+                            <td>
+                                <h4>Test à l’oscilloscope et voltmètre</h4>
+                                <p>il ne reste plus qu'a vérifier les données reçue a l'osciloscope et vérifier la convertion avec un voltmètre</p>
+                            </td>
+                            <td>
+                                <p>STM32CubeIDE</p>
+                                <p>STM32F429-discovery</p>
+                                <p>TP d'informatique</p>
+                            </td>
+                            <td>
+                                <p>vérification à l'osciloscope  :</p>
+                                <a href="../../BUT2/SAE_1/image/oscilo.png" target="_blank">
+                                    <img class="sae-image" src="../../BUT2/SAE_1/image/oscilo.png" alt="verification oscilo" loading="lazy">
+                                </a>
+
+                                <p>vérification avec un voltmètre  :</p>
+                                <a href="../../BUT2/SAE_1/image/voltmètre .png" target="_blank">
+                                    <img class="sae-image2" src="../../BUT2/SAE_1/image/voltmètre .png" alt="verification voltmètre" loading="lazy">
+                                </a>
+
+                            </td>
+                            <td>pas de grosse dificulté rencontré le seul partie un peu plus compliqué et le calibrage de la mesure </td>
+                            
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+            <section class="reflexive-analysis">
+                <h2>Analyse réflexive</h2>
+                <p>
+                    Ce projet m'a permis de consolider mes compétences en conception électronique et en programmation embarquée.
+                    La partie la plus complexe a été le conditionnement du signal pour adapter la plage de mesure à l'entrée de l'ADC.
+                    J'ai particulièrement apprécié le défi de l'étalonnage et l'optimisation de la précision de mesure.
+                </p>
+                <p>
+                    Les compétences acquises durant ce projet sont directement applicables à d'autres domaines de l'instrumentation
+                    et du traitement du signal. Cette expérience m'a confirmé mon intérêt pour les systèmes embarqués de mesure.
+                </p>
+            </section>
+
+            <div class="documentation">
+                <h3 class="section-title">Documentation complète</h3>
+                <div class="doc-links">
+                    <a href="../../BUT2/SAE_1/doc/sujet.pdf" class="download-btn">📋 sujet voltmetre </a>
+                    <a href="../../BUT2/SAE_1/doc/Compte_Rendu.pdf" class="download-btn">📄 Rapport complet (PDF)</a>
+                    <a href="../../BUT2/SAE_1/doc/presentation.pptx" class="download-btn">📊 Présentation (PPTX)</a>
+                    <a href="../../BUT2/SAE_1/doc/SAE_voltmètre.zip" class="download-btn">📁 code final (ZIP)</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p><span class="copy-text" onclick="copyText('axel.leonidas.grall@gmail.com', this)">axel.leonidas.grall@gmail.com</span></p>
+                <p><span class="copy-text" onclick="copyText('0614112382', this)">06 14 11 23 82</span></p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Réseaux</h3>
+                <a href="https://www.linkedin.com/in/axel-leonidas-grall-83ba62302" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/votreprofil" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Navigation</h3>
+                <a href="../../index.html">Accueil</a>
+                <a href="../../BUT1/but1.html">BUT1</a>
+                <a href="../../BUT2/but2.html">BUT2</a>
+                <a href="../../BUT3/but3.html">BUT3</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Axel Léonidas Grall - Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <script src="voltmetre.js"></script>
+</body>
+</html>

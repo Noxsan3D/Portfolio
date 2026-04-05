@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAE1 - Tests carte commande moteur</title>
+    <link rel="stylesheet" href="SAE1.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="../../image/L-logo.png">
+</head>
+<body>
+    <!-- Bannière avec navigation -->
+    <header class="banner">
+        <div class="banner-content">
+            <h1>SAE 1</h1>
+            <nav class="main-nav">
+                <a href="../../index.html">Accueil</a>
+                <a href="../../BUT1/but1.html">BUT1</a>
+                <a href="../../BUT2/but2.html">BUT2</a>
+                <a href="../../BUT3/but3.html">BUT3</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Section de contenu -->
+        <section class="sae-content">
+            <h2>Tests d'une carte de commande moteur pour robot</h2>
+            <p class="sae-description">
+                L'objectif de cette SAE est de valider les fonctionnalités d'une carte moteur pour robot en s'appuyant sur sa fiche technique (datasheet).
+                En clair, il s'agit de comprendre le fonctionnement de la carte moteur en étudiant la datasheet, d'identifier les composants clés de la carte et leurs rôles,
+                de mettre en œuvre des tests pour vérifier les différentes fonctionnalités de la carte, telles que le contrôle de la vitesse et du sens de rotation des moteurs,
+                et d'analyser les résultats des tests pour déterminer si la carte moteur fonctionne correctement.
+            </p>
+            
+            <div class="sae-table-container">
+                <table class="sae-table">
+                    <thead>
+                        <tr>
+                            <th>Tâche à réaliser</th>
+                            <th>Ressource et matériel</th>
+                            <th>Trace</th>
+                            <th>Autoévaluation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Ligne 1 -->
+                        <tr>
+                            <td>
+                                <h4>Prise en main des appareils de mesure</h4>
+                                <p>Utilisation, réglage et lecture des appareils de mesure</p>
+                            </td>
+                            <td>
+                                Cours SAE 12 avec Régis Lucas
+                                <p>Appareils salle 210, 205 et 202</p>
+                            </td>
+                            <td>
+                                <p>Câblage de prise en main :</p>
+                                <a href="../../BUT1/SAE1/image/cablage prise en main.png" target="_blank">
+                                    <img class="sae-image" src="../../BUT1/SAE1/image/cablage prise en main.png" alt="Câblage prise en main">
+                                </a>
+                            </td>
+                            <td>Assez difficile (première utilisation des appareils)</td>
+                        </tr>
+                
+                        <!-- Ligne 2 -->
+                        <tr>
+                            <td>
+                                <h4>Test 1 du moteur</h4>
+                                <p>Vérification du banc de test</p>
+                            </td>
+                            <td>Cours SAE 12 avec Régis Lucas</td>
+                            <td>
+                                <p>Schéma test 1 :</p>
+                                <a href="../../BUT1/SAE1/image/test1 schema.png" target="_blank">
+                                    <img class="sae-image" src="../../BUT1/SAE1/image/test1 schema.png" alt="Schéma test 1">
+                                </a>
+                                <div class="download-links">
+                                    <a href="../../BUT1/SAE1/doc/SAE12-verifier_test1.docx" class="download-btn">Télécharger test 1</a>
+                                </div>
+                            </td>
+                            <td>Pas de difficulté (aide du professeur)</td>
+                        </tr>
+                
+                        <!-- Ligne 3 -->
+                        <tr>
+                            <td>
+                                <h4>Test 2 du moteur</h4>
+                                <p>Validation des valeurs de saturation et consommation</p>
+                            </td>
+                            <td>
+                                Cours SAE 12 avec Régis Lucas
+                                <p>Ampèremètre, oscilloscope, alimentation stabilisée</p>
+                            </td>
+                            <td>
+                                <p>Schéma test 2 :</p>
+                                <a href="../../BUT1/SAE1/image/test2 schema .png" target="_blank">
+                                    <img class="sae-image" src="../../BUT1/SAE1/image/test2 schema .png" alt="Schéma test 2">
+                                </a>
+                                <div class="download-links">
+                                    <a href="../../BUT1/SAE1/doc/SAE12-verifier_test2.docx" class="download-btn">Télécharger test 2</a>
+                                </div>
+                            </td>
+                            <td>Plus complexe (deux câblages) mais réalisable</td>
+                        </tr>
+                
+                        <!-- Ligne 4 -->
+                        <tr>
+                            <td>
+                                <h4>Test 3 du moteur</h4>
+                                <p>Validation des temps de montée/descente et délais</p>
+                            </td>
+                            <td>
+                                Cours SAE 12 avec Régis Lucas
+                                <p>GBF, oscilloscope, alimentation stabilisée</p>
+                            </td>
+                            <td>
+                                <p>Schéma test 3 :</p>
+                                <a href="../../BUT1/SAE1/image/test3 schema .png" target="_blank">
+                                    <img class="sae-image" src="../../BUT1/SAE1/image/test3 schema .png" alt="Schéma test 3">
+                                </a>
+                                <p>Oscilloscope test 3 :</p>
+                                <a href="../../BUT1/SAE1/image/test3.png" target="_blank">
+                                    <img class="sae-image" src="../../BUT1/SAE1/image/test3.png" alt="Oscilloscope test 3">
+                                </a>
+                                <div class="download-links">
+                                    <a href="../../BUT1/SAE1/doc/SAE12-verifier_test3.docx" class="download-btn">Télécharger test 3</a>
+                                </div>
+                            </td>
+                            <td>Le plus simple (sans difficulté majeure)</td>
+                        </tr>
+                
+                        <!-- Ligne 5 -->
+                        <tr>
+                            <td>
+                                <h4>Test 4 du moteur</h4>
+                                <p>Validation complète carte + moteur pour robot</p>
+                            </td>
+                            <td>
+                                Cours SAE 12 avec Régis Lucas
+                                <p>GBF, oscilloscope, alimentation stabilisée</p>
+                            </td>
+                            <td>
+                                <p>Schéma test 4 :</p>
+                                <a href="../../BUT1/SAE1/image/test4 schema .png" target="_blank">
+                                    <img class="sae-image" src="../../BUT1/SAE1/image/test4 schema .png" alt="Schéma test 4">
+                                </a>
+                                <p>Câblage test 4 :</p>
+                                <a href="../../BUT1/SAE1/image/test4.png" target="_blank">
+                                    <img class="sae-image" src="../../BUT1/SAE1/image/test4.png" alt="Câblage test 4">
+                                </a>
+                                <div class="download-links">
+                                    <a href="../../BUT1/SAE1/doc/SAE12-verifier_test4.docx" class="download-btn">Télécharger test 4</a>
+                                </div>
+                            </td>
+                            <td>Plus de temps en compréhension qu'en réalisation</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <section class="reflexive-analysis">
+                <h2>Analyse réflexive</h2>
+                <p>
+                    Ce projet nous a permis de plonger dans notre BUT, malgré les nombreuses difficultés rencontrées au début en raison du manque d'expérience.
+                    Nous avons acquis la capacité de réaliser des tests pour vérifier des valeurs précises mentionnées dans les documents techniques (datasheets) des composants,
+                    grâce à notre familiarisation croissante avec les appareils disponibles à l'IUT. Plus nous avancions dans les tests, plus l'utilisation des appareils devenait simple.
+                    Sur le plan personnel, je considère avoir réussi ce projet avec succès, et cette expérience m'a été extrêmement bénéfique pour le reste de l'année.
+                </p>
+            </section>
+        </section>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p><span class="copy-text" onclick="copyText('axel.leonidas.grall@gmail.com')">axel.leonidas.grall@gmail.com</span></p>
+                <p><span class="copy-text" onclick="copyText('0614112382')">06 14 11 23 82</span></p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Réseaux</h3>
+                <a href="https://www.linkedin.com/in/axel-leonidas-grall-83ba62302" target="_blank">LinkedIn</a>
+                <a href="https://github.com/Noxsan3D" target="_blank">GitHub</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Navigation</h3>
+                <a href="../../index.html">Accueil</a>
+                <a href="../../BUT1/but1.html">BUT1</a>
+                <a href="../../BUT2/but2.html">BUT2</a>
+                <a href="../../BUT3/but3.html">BUT3</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Axel Léonidas Grall - Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <script src="SAE1.js"></script>
+</body>
+</html>

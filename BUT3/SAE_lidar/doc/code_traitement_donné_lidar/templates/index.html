@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>LiDAR Architecte - Matrix Mode</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+    <style>
+        /* --- STYLE GÉNÉRAL --- */
+        :root {
+            --bg-color: #121212;
+            --panel-color: #1e1e1e;
+            --text-color: #e0e0e0;
+            --accent-color: #00CC00;
+            --border-color: #333;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body { 
+            background-color: var(--bg-color); 
+            color: var(--text-color); 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+            margin: 0; 
+            display: flex; 
+            flex-direction: column; 
+            height: 100vh; 
+            overflow: hidden; 
+        }
+
+        /* --- BARRE D'OUTILS --- */
+        #toolbar {
+            background-color: var(--panel-color);
+            padding: 10px;
+            display: flex; 
+            flex-wrap: wrap; 
+            gap: 10px; 
+            align-items: center;
+            justify-content: space-between; 
+            border-bottom: 1px solid var(--border-color);
+            z-index: 100;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            flex-shrink: 0; 
+        }
+
+        .action-group { display: flex; gap: 10px; flex-grow: 1; }
+
+        /* Styles des boutons */
+        button {
+            background: #333; 
+            color: white; 
+            border: 1px solid #555; 
+            padding: 10px 15px; 
+            cursor: pointer; 
+            border-radius: 6px; 
+            font-size: 14px;
+            font-weight: 500;
+            flex-grow: 1; 
+            text-align: center;
+            white-space: nowrap;
+            transition: background 0.2s;
+        }
+        button:active { background: #555; transform: scale(0.98); }
+
+        /* Groupe de changement de vue (Radar / Data / Pause) */
+        .view-switch {
+            display: flex;
+            background: #333;
+            border-radius: 6px;
+            padding: 2px;
+            margin-right: 10px;
+        }
+
+        .view-switch button {
+            background: transparent;
+            border: none;
+            padding: 8px 15px;
+            margin: 0;
+            flex-grow: 0;
+            color: #888;
+            border-radius: 4px;
+        }
+
+        .view-switch button.active {
+            background: #555;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Filtres (Checkbox) */
+        .filter-group { display: flex; gap: 8px; overflow-x: auto; }
+        .filter-group input[type="checkbox"] { display: none; }
+
+        .filter-chip {
+            padding: 8px 12px;
+            border-radius: 20px;
+            background-color: #2a2a2a;
+            border: 1px solid #444;
+            font-size: 13px;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .filter-group input:checked + .filter-chip {
+            background-color: rgba(0, 204, 0, 0.2);
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+        .dot-green { background-color: #00CC00; }
+        .dot-gray { background-color: #AAAAAA; }
+        .dot-red { background-color: red; }
+
+        .info-group { display: flex; gap: 10px; align-items: center; font-size: 12px; margin-left: auto; }
+        .ip-badge { background: #222; border: 1px solid #444; padding: 4px 8px; border-radius: 4px; color: #888; font-family: monospace; }
+        .status { font-weight: bold; color: var(--accent-color); }
+
+        /* --- ZONE D'AFFICHAGE --- */
+        #canvas-container {
+            flex-grow: 1; 
+            position: relative; 
+            background-color: black; 
+            width: 100%; 
+            height: 100%;
+            touch-action: none; 
+            cursor: grab;
+            overflow: hidden;
+        }
+        #canvas-container:active { cursor: grabbing; }
+        
+        canvas { display: block; width: 100%; height: 100%; }
+
+        /* ZONE TEXTE DATA (STYLE MATRIX) */
+        #data-container {
+            display: none; /* Caché par défaut */
+            width: 100%;
+            height: 100%;
+            background-color: #000000; /* Fond noir pur */
+            color: #00FF00;            /* Vert Matrix */
+            padding: 15px;
+            overflow-y: auto;          /* Scrollbar auto */
+            font-family: 'Consolas', 'Courier New', monospace; 
+            font-size: 12px;           
+            line-height: 1.4;
+            word-break: break-all;     /* Coupe les mots n'importe où */
+            white-space: normal;       /* Retour à la ligne autorisé */
+            border: none;
+        }
+
+        @media (max-width: 600px) {
+            #toolbar { flex-direction: column; align-items: stretch; }
+            .action-group { width: 100%; }
+            .filter-group { justify-content: center; width: 100%; }
+            .info-group { justify-content: center; width: 100%; margin-left: 0; }
+            .view-switch { justify-content: center; margin-right: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="toolbar">
+        <div class="view-switch">
+            <button id="btnViewRadar" class="active" onclick="switchView('radar')">📡 Radar</button>
+            <button id="btnViewData" onclick="switchView('data')">📄 Data</button>
+            <button id="btnPause" onclick="togglePause()" style="display:none; border-left: 1px solid #555;">⏸</button>
+        </div>
+
+        <div class="action-group">
+            <button onclick="sendCommand('calibrate')">📏 Calibrer</button>
+            <button onclick="autoFit()">⟲ Centrer</button>
+        </div>
+        
+        <div class="filter-group">
+            <label>
+                <input type="checkbox" id="chkMurs" checked onchange="draw()">
+                <span class="filter-chip"><span class="dot dot-green"></span>Murs</span>
+            </label>
+            <label>
+                <input type="checkbox" id="chkScan" checked onchange="draw()">
+                <span class="filter-chip"><span class="dot dot-gray"></span>Scan</span>
+            </label>
+            <label>
+                <input type="checkbox" id="chkObs" checked onchange="draw()">
+                <span class="filter-chip"><span class="dot dot-red"></span>Intrus</span>
+            </label>
+        </div>
+
+        <div class="info-group">
+            <span class="ip-badge">{{ host_ip }}:5000</span>
+            <span id="status" class="status">...</span>
+        </div>
+    </div>
+
+    <div id="canvas-container">
+        <canvas id="lidarCanvas"></canvas>
+        <pre id="data-container"></pre>
+    </div>
+
+    <script>
+        const socket = io();
+        const canvas = document.getElementById('lidarCanvas');
+        const ctx = canvas.getContext('2d');
+        const container = document.getElementById('canvas-container');
+        const dataContainer = document.getElementById('data-container');
+
+        // --- PARAMÈTRES ---
+        const MIN_ZOOM = 0.05;  
+        const MAX_ZOOM = 5.0;
+        const MAX_PAN_DIST = 5000;
+        
+        // --- Variables Vue ---
+        let scale = 0.15; 
+        let offsetX = 0;
+        let offsetY = 0;
+        let isDragging = false;
+        let startX, startY;
+        let lastTouchDist = 0;
+        let hasAutoFitted = false;
+
+        // --- Variables Data ---
+        let lastData = { scan_binary: null, walls: [], trackers: [] };
+        let scanPoints = new Float32Array(0);
+        let currentView = 'radar'; // 'radar' ou 'data'
+        let isPaused = false;      // Pour figer l'affichage data
+
+        // --- 1. GESTION DES VUES ---
+        function switchView(mode) {
+            currentView = mode;
+            
+            // Mise à jour des boutons actifs
+            document.getElementById('btnViewRadar').classList.toggle('active', mode === 'radar');
+            document.getElementById('btnViewData').classList.toggle('active', mode === 'data');
+            
+            // Gestion du bouton Pause
+            const btnPause = document.getElementById('btnPause');
+            
+            if (mode === 'radar') {
+                canvas.style.display = 'block';
+                dataContainer.style.display = 'none';
+                btnPause.style.display = 'none'; 
+                draw(); 
+            } else {
+                canvas.style.display = 'none';
+                dataContainer.style.display = 'block';
+                btnPause.style.display = 'inline-block'; 
+            }
+        }
+
+        function togglePause() {
+            isPaused = !isPaused;
+            const btn = document.getElementById('btnPause');
+            if (isPaused) {
+                btn.innerText = "▶"; // Play icon
+                btn.style.color = "#00CC00";
+            } else {
+                btn.innerText = "⏸"; // Pause icon
+                btn.style.color = "#888";
+            }
+        }
+
+        // --- 2. RÉCEPTION WEBSOCKET ---
+        socket.on('connect', () => {
+            document.getElementById('status').innerText = "Connecté";
+            document.getElementById('status').style.color = "#00FF00";
+        });
+        socket.on('disconnect', () => {
+            document.getElementById('status').innerText = "Déconnecté";
+            document.getElementById('status').style.color = "red";
+        });
+        socket.on('status', (data) => document.getElementById('status').innerText = data.msg);
+        
+        socket.on('lidar_update', (data) => {
+            if (data) {
+                // Gestion persistante des murs (le serveur ne les envoie pas toujours)
+                if (data.walls && data.walls.length > 0) {
+                    lastData.walls = data.walls;
+                    // Auto-fit seulement au premier chargement des murs
+                    if (!hasAutoFitted) {
+                        setTimeout(() => { resize(); autoFit(); hasAutoFitted = true; }, 200);
+                    }
+                }
+                
+                // Scan et Trackers sont mis à jour à chaque fois
+                if(data.scan_binary) {
+                    scanPoints = new Float32Array(data.scan_binary);
+                }
+                lastData.trackers = data.trackers || [];
+
+                // Décision d'affichage
+                if (currentView === 'radar') {
+                    requestAnimationFrame(draw);
+                } else {
+                    updateDataView(data);
+                }
+            }
+        });
+
+        // --- 3. AFFICHAGE DATA BRUT ---
+        function updateDataView(data) {
+            if (isPaused) return; // Si pause, on ne touche à rien
+
+            if (!data.scan_binary) {
+                dataContainer.innerText = "NO DATA...";
+                return;
+            }
+
+            // Conversion Binaire -> Liste de nombres décimaux (0-255)
+            const byteArray = new Uint8Array(data.scan_binary);
+            const decimalString = Array.from(byteArray).join(' ');
+
+            dataContainer.innerText = decimalString;
+            
+            // Scroll auto vers le bas
+            dataContainer.scrollTop = dataContainer.scrollHeight;
+        }
+
+        function sendCommand(cmd) { socket.emit('command', { cmd: cmd }); }
+
+        // --- 4. AFFICHAGE RADAR ---
+        function draw() {
+            // Effacer
+            ctx.fillStyle = "black";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.save();
+            ctx.translate(offsetX, offsetY); 
+            ctx.scale(scale, scale); 
+
+            // A. MURS (Contour fermé)
+            if (document.getElementById('chkMurs').checked && lastData.walls.length > 0) {
+                ctx.strokeStyle = "#00CC00";
+                ctx.lineWidth = 5 / scale; // Ligne fine indépendante du zoom
+                ctx.lineJoin = "round";
+                
+                ctx.beginPath();
+                const start = lastData.walls[0];
+                ctx.moveTo(start.x, start.y);
+
+                for (let i = 1; i < lastData.walls.length; i++) {
+                    const p = lastData.walls[i];
+                    ctx.lineTo(p.x, p.y);
+                }
+                
+                ctx.closePath(); // Fermeture automatique de la boucle
+                ctx.stroke();
+                
+                // Remplissage subtil
+                ctx.fillStyle = "rgba(0, 204, 0, 0.1)";
+                ctx.fill();
+            }
+
+            // B. SCAN (Optimisé : 1 seul chemin)
+            if (document.getElementById('chkScan').checked && scanPoints.length > 0) {
+                ctx.fillStyle = "#AAAAAA";
+                ctx.beginPath();
+                const pointSize = 2; // Taille fixe en mm
+                for(let i=0; i<scanPoints.length; i+=2) {
+                    ctx.rect(scanPoints[i] - pointSize/2, scanPoints[i+1] - pointSize/2, pointSize, pointSize);
+                }
+                ctx.fill(); // Rendu en une seule passe
+            }
+
+            // C. INTRUS (Cercles rouges)
+            if (document.getElementById('chkObs').checked && lastData.trackers.length > 0) {
+                const obsRadius =10 ; // Rayon visuel ~10cm
+                
+                for(let t of lastData.trackers) {
+                    ctx.fillStyle = "rgba(255, 0, 0, 0.8)";
+                    ctx.beginPath();
+                    ctx.arc(t.x, t.y, obsRadius, 0, 2 * Math.PI); 
+                    ctx.fill();
+                }
+            }
+
+            ctx.restore();
+        }
+
+        // --- 5. LOGIQUE DE ZOOM / PAN ---
+        function autoFit() {
+            if (!lastData.walls || lastData.walls.length === 0) {
+                offsetX = canvas.width / 2;
+                offsetY = canvas.height / 2;
+                scale = 0.15;
+                draw();
+                return;
+            }
+
+            let minX = Infinity, maxX = -Infinity;
+            let minY = Infinity, maxY = -Infinity;
+
+            for (let w of lastData.walls) {
+                minX = Math.min(minX, w.x);
+                maxX = Math.max(maxX, w.x);
+                minY = Math.min(minY, w.y);
+                maxY = Math.max(maxY, w.y);
+            }
+
+            const centerX = (minX + maxX) / 2;
+            const centerY = (minY + maxY) / 2;
+            const roomWidth = maxX - minX;
+            const roomHeight = maxY - minY;
+            const padding = 1.4; 
+
+            const scaleX = canvas.width / (roomWidth * padding);
+            const scaleY = canvas.height / (roomHeight * padding);
+            
+            let idealScale = Math.min(scaleX, scaleY);
+            if (idealScale < MIN_ZOOM) idealScale = MIN_ZOOM;
+            if (idealScale > MAX_ZOOM) idealScale = MAX_ZOOM;
+            
+            scale = idealScale;
+            offsetX = (canvas.width / 2) - (centerX * scale);
+            offsetY = (canvas.height / 2) - (centerY * scale); 
+
+            draw();
+        }
+
+        function resize() {
+            canvas.width = container.clientWidth;
+            canvas.height = container.clientHeight;
+            if (offsetX === 0 && offsetY === 0) {
+                offsetX = canvas.width / 2;
+                offsetY = canvas.height / 2;
+            }
+            if (currentView === 'radar') draw();
+        }
+        window.addEventListener('resize', resize);
+
+        function clamp(val, min, max) { return Math.min(Math.max(val, min), max); }
+
+        function limitPan(x, y) {
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            return {
+                x: clamp(x, centerX - MAX_PAN_DIST, centerX + MAX_PAN_DIST),
+                y: clamp(y, centerY - MAX_PAN_DIST, centerY + MAX_PAN_DIST)
+            };
+        }
+
+        // --- Souris ---
+        container.addEventListener('wheel', (e) => {
+            if(currentView !== 'radar') return;
+            e.preventDefault();
+            const delta = e.deltaY < 0 ? 1.1 : 0.9;
+            let newScale = scale * delta;
+            if (newScale >= MIN_ZOOM && newScale <= MAX_ZOOM) {
+                scale = newScale;
+                draw();
+            }
+        });
+
+        container.addEventListener('mousedown', (e) => {
+            if(currentView !== 'radar') return;
+            isDragging = true;
+            startX = e.clientX - offsetX;
+            startY = e.clientY - offsetY;
+            container.style.cursor = "grabbing";
+        });
+
+        window.addEventListener('mouseup', () => { isDragging = false; container.style.cursor = "grab"; });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging || currentView !== 'radar') return;
+            let coords = limitPan(e.clientX - startX, e.clientY - startY);
+            offsetX = coords.x;
+            offsetY = coords.y;
+            draw();
+        });
+
+        // --- Tactile ---
+        container.addEventListener('touchstart', (e) => {
+            if(currentView !== 'radar') return;
+            if(e.touches.length === 1) {
+                isDragging = true;
+                startX = e.touches[0].clientX - offsetX;
+                startY = e.touches[0].clientY - offsetY;
+            } else if (e.touches.length === 2) {
+                isDragging = false;
+                lastTouchDist = Math.hypot(
+                    e.touches[0].clientX - e.touches[1].clientX,
+                    e.touches[0].clientY - e.touches[1].clientY
+                );
+            }
+        }, { passive: false });
+        
+        container.addEventListener('touchmove', (e) => {
+            if(currentView !== 'radar') return;
+            e.preventDefault(); 
+            if(isDragging && e.touches.length === 1) {
+                let coords = limitPan(e.touches[0].clientX - startX, e.touches[0].clientY - startY);
+                offsetX = coords.x;
+                offsetY = coords.y;
+                draw();
+            } else if (e.touches.length === 2) {
+                const dist = Math.hypot(
+                    e.touches[0].clientX - e.touches[1].clientX,
+                    e.touches[0].clientY - e.touches[1].clientY
+                );
+                if (lastTouchDist > 0) {
+                    const delta = dist / lastTouchDist;
+                    let newScale = scale * delta;
+                    if (newScale >= MIN_ZOOM && newScale <= MAX_ZOOM) {
+                        scale = newScale;
+                        draw();
+                    }
+                }
+                lastTouchDist = dist;
+            }
+        }, { passive: false });
+        
+        container.addEventListener('touchend', () => { isDragging = false; lastTouchDist = 0; });
+
+        setTimeout(resize, 100);
+
+    </script>
+</body>
+</html>

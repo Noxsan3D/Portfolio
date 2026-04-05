@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio BUT1 - Axel Léonidas Grall</title>
+    <link rel="stylesheet" href="but1.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="../image/L-logo.png">
+    <meta name="description" content="Projets de première année en GEII par Axel Léonidas Grall">
+</head>
+<body>
+    <!-- Bannière avec navigation -->
+    <header class="banner">
+        <div class="banner-content">
+            <h1>SAE BUT 1</h1>
+            <nav class="main-nav">
+                <a href="../index.html">Accueil</a>
+                <a href="but1.html" class="active">BUT1</a>
+                <a href="../BUT2/but2.html">BUT2</a>
+                <a href="../BUT3/but3.html">BUT3</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Section introductive -->
+        <section class="intro-section">
+            <h2><span class="highlight">Mes réalisations</span> en première année</h2>
+            <p>Découvrez mes projets académiques où j'ai combiné électronique, programmation et innovation.</p>
+        </section>
+
+        <!-- Grille de projets -->
+        <div class="projects-grid">
+            <!-- Carte SAE 1 -->
+            <article class="project-card" data-project="sae1">
+                <div class="card-header">
+                    <h3>SAE 1</h3>
+                    <span class="tag">Électronique</span>
+                </div>
+                <p class="card-desc">Tests carte commande moteur</p>
+                <button class="details-btn" aria-label="Voir les détails du projet SAE 1">Voir détails</button>
+            </article>
+
+            <!-- Carte SAE 2 -->
+            <article class="project-card" data-project="sae2">
+                <div class="card-header">
+                    <h3>SAE 2</h3>
+                    <span class="tag">Instrumentation</span>
+                </div>
+                <p class="card-desc">Réalisation d'un sonomètre</p>
+                <button class="details-btn" aria-label="Voir les détails du projet SAE 2">Voir détails</button>
+            </article>
+
+            <!-- Carte SAE 3 -->
+            <article class="project-card" data-project="sae3">
+                <div class="card-header">
+                    <h3>SAE 3</h3>
+                    <span class="tag">Robotique</span>
+                </div>
+                <p class="card-desc">Robot suiveur de ligne</p>
+                <button class="details-btn" aria-label="Voir les détails du projet SAE 3">Voir détails</button>
+            </article>
+
+            <!-- Carte SAE 4 -->
+            <article class="project-card" data-project="sae4">
+                <div class="card-header">
+                    <h3>SAE 4</h3>
+                    <span class="tag">Développement</span>
+                </div>
+                <p class="card-desc">Portfolio numérique</p>
+                <button class="details-btn" aria-label="Voir les détails du projet SAE 4">Voir détails</button>
+            </article>
+        </div>
+    </main>
+
+    <!-- Modal pour les détails -->
+    <div id="project-modal" class="modal" aria-hidden="true" role="dialog">
+        <div class="modal-content">
+            <span class="close-modal" aria-label="Fermer la fenêtre">&times;</span>
+            <div class="modal-nav">
+                <button id="prev-project" aria-label="Projet précédent">← Précédent</button>
+                <span id="project-counter">1/4</span>
+                <button id="next-project" aria-label="Projet suivant">Suivant →</button>
+            </div>
+            <img id="modal-image" src="" alt="" loading="lazy">
+            <div class="modal-text">
+                <h3 id="modal-title"></h3>
+                <p id="modal-description"></p>
+                <div class="tech-used"></div>
+                <div id="modal-content"></div>
+                <a id="full-project-link" href="#" class="full-project-btn">Voir le projet complet →</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pied de page -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p><span class="copy-text" onclick="copyText('axel.leonidas.grall@gmail.com', this)">axel.leonidas.grall@gmail.com</span></p>
+                <p><span class="copy-text" onclick="copyText('0614112382', this)">06 14 11 23 82</span></p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Réseaux</h3>
+                <a href="https://www.linkedin.com/in/axel-leonidas-grall-83ba62302" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/Noxsan3D" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Navigation</h3>
+                <a href="../index.html">Accueil</a>
+                <a href="but1.html">BUT1</a>
+                <a href="../BUT2/but2.html">BUT2</a>
+                <a href="../BUT3/but3.html">BUT3</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Axel Léonidas Grall - Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <script src="but1.js"></script>
+</body>
+</html>

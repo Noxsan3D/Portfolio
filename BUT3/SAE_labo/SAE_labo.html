@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générateur de Signaux </title>
+    <link rel="stylesheet" href="SAE_labo.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;500;600;700&display=swap" rel="stylesheet">
+    <meta name="description" content="Projet de développement d'un système expérimental de génération de signaux numériques synchronisés">
+</head>
+<body>
+    <header class="banner">
+        <div class="banner-content">
+            <h1>Générateur de Signaux</h1>
+            <nav class="main-nav">
+                <a href="../../index.html">Accueil</a>
+                <a href="../../BUT1/but1.html">BUT1</a>
+                <a href="../../BUT2/but2.html">BUT2</a>
+                <a href="../../BUT3/but3.html" class="active">BUT3</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="sae-content">
+            <h2>Prototype d'Évaluation Métrologique</h2>
+            <p class="sae-description">
+                Ce projet présente le développement d'un système expérimental générant quatre signaux numériques synchronisés (S1 à S4). Conçu pour tester des protocoles de communication, ce prototype explore les limites physiques du matériel pour aider à la définition d'un cahier des charges définitif.
+            </p>
+
+            <div class="sae-table-container">
+                <table class="sae-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 25%;">Étape du Projet (Titre 1)</th>
+                            <th style="width: 35%;">Détails & Démarche (Titres 2)</th>
+                            <th style="width: 20%;">Traces / Preuves</th>
+                            <th style="width: 20%;">Analyse & Résultat</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <h3>Introduction et Choix de l'Architecture Matérielle</h3>
+                            </td>
+                            <td>
+                                <h4>Contexte et Objectifs</h4>
+                                <p>Développement d'un système pour un laboratoire générant 4 signaux (S1 à S4) avec des harmoniques complexes (F<sub>S3</sub> = (0.5 &times; n + 1) &times; F<sub>S1</sub>).</p>
+                                
+                                <h4 style="margin-top:15px;">Le Conflit Technologique</h4>
+                                <p>Gérer le contrôle Wi-Fi provoque des interruptions CPU inacceptables. Risque de Jitter élevé.</p>
+                                
+                                <h4 style="margin-top:15px;">La Solution</h4>
+                                <p>Utilisation de l'architecture hardware MCPWM de l'ESP32. Délégation à des portes logiques matérielles cadencées à 10 MHz.</p>
+                            </td>
+                            <td>
+                                <img class="sae-image" src="image/labo_generator.png" alt="Interface Labo Generator" loading="lazy" style="margin-bottom: 10px;">
+                                <img class="sae-image" src="image/architecture_mcpwm.png" alt="Architecture MCPWM ESP32" loading="lazy">
+                                <a href="https://docs.google.com/document/d/1yfkcMYbzcFChXJiB-8lJC47BSnfO0aPEg8WQe8oFg6M/edit?tab=t.0#heading=h.l0olplsjahvx" target="_blank" class="doc-link-small">📄 Introduction / Choix de l'Architecture (Google doc)</a>
+                            </td>
+                            <td>
+                                <strong>Bilan :</strong> Le CPU gère le Web puis s'efface, garantissant une stabilité temporelle absolue et l'absence totale de jitter lié au logiciel.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <h3>Maîtrise du Déphasage et Logique "Anti-Débordement"</h3>
+                            </td>
+                            <td>
+                                <h4>Le Défi Algorithmique</h4>
+                                <p>Retarder le point de départ d'une impulsion peut la faire déborder sur le cycle suivant (Wrap-Around), ce qui inverserait totalement la polarité du signal.</p>
+                                
+                                <h4 style="margin-top:15px;">La Solution</h4>
+                                <p>Mise en place d'une reconfiguration dynamique des générateurs via une condition stricte : <code>if (duty_end > phase_ticks)</code>.</p>
+                            </td>
+                            <td>
+                                <img class="sae-image" src="image/figure1.jpg" alt="Figure 1 : Observation S2 Wrap-Around" loading="lazy">
+                                <a href="https://docs.google.com/document/d/1yfkcMYbzcFChXJiB-8lJC47BSnfO0aPEg8WQe8oFg6M/edit?tab=t.0#heading=h.lpggjtxy9ssj" target="_blank" class="doc-link-small">📄 Déphasage et Logique "Anti-Débordement" (Google doc)</a>
+                            </td>
+                            <td>
+                                <strong>Validé :</strong> Le front montant se déclenche correctement en fin de période. L'algorithme d'anti-débordement est rendu infaillible.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <h3>Métrologie : Résolution Temporelle et Limites de Quantification</h3>
+                            </td>
+                            <td>
+                                <h4>Limite de l'horloge interne</h4>
+                                <p>L'horloge source à 10 MHz impose des ticks indivisibles de 100 ns.</p>
+                                
+                                <h4 style="margin-top:15px;">Le comportement à très haute fréquence</h4>
+                                <p>À 120 kHz, la période tombe à ~83 ticks. La résolution angulaire chute alors mécaniquement à environ 4,33° par incrément.</p>
+                            </td>
+                            <td>
+                                <img class="sae-image" src="image/figure2.jpg" alt="Figure 2 : Persistance Infinie à 120 kHz" loading="lazy">
+                                <a href="https://docs.google.com/document/d/1yfkcMYbzcFChXJiB-8lJC47BSnfO0aPEg8WQe8oFg6M/edit?tab=t.0#heading=h.fz9u4b8mqyiu" target="_blank" class="doc-link-small">📄 Résolution Temporelle et Limites de Quantification (Google doc)</a>
+                            </td>
+                            <td>
+                                <strong>Observation :</strong> Saut quantifié observé d'exactement 100 ns (soit 4,33° réel). La limite matérielle absolue est confirmée empiriquement.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <h3>Résilience au Stress et Indépendance Réseau (Analyse du Jitter)</h3>
+                            </td>
+                            <td>
+                                <h4>Problématique</h4>
+                                <p>Les requêtes HTTP gèlent brièvement le processeur. Il faut garantir un signal stable malgré ce trafic.</p>
+                                
+                                <h4 style="margin-top:15px;">Conditions de test</h4>
+                                <p>Sollicitation massive de l'interface Web pendant la génération d'un signal à 1 kHz, observée en mode persistance infinie sur l'oscilloscope.</p>
+                            </td>
+                            <td>
+                                <img class="sae-image" src="image/figure3.jpg" alt="Figure 3 : Test Jitter avec persistance" loading="lazy">
+                                <a href="https://docs.google.com/document/d/1yfkcMYbzcFChXJiB-8lJC47BSnfO0aPEg8WQe8oFg6M/edit?tab=t.0#heading=h.lymqdvptn3x8" target="_blank" class="doc-link-small">📄 Résilience au Stress et Indépendance Réseau (Google doc)</a>
+                            </td>
+                            <td>
+                                <strong>Succès :</strong> Épaisseur de la trace nulle. Les fronts restent parfaitement fins et uniques. Le zéro Jitter est prouvé.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <h3>Le Défi de la Synchronisation et l'Optimisation Initiale</h3>
+                            </td>
+                            <td>
+                                <h4>L'asynchronisme matériel</h4>
+                                <p>S1/S2 et S3/S4 utilisent deux Timers différents. La commande logicielle pour les lancer crée un délai inévitable (latence FreeRTOS).</p>
+                                
+                                <h4 style="margin-top:15px;">Optimisation et Constat</h4>
+                                <p>Après avoir court-circuité les latences logicielles avec l'aide de l'encadrant, il subsiste un retard incompressible de 100 ns (1 tick d'horloge) lié au routage interne du silicium.</p>
+                            </td>
+                            <td>
+                                <img class="sae-image" src="image/figure4.jpg" alt="Figure 4 : Retard S3" loading="lazy">
+                                <a href="https://docs.google.com/document/d/1yfkcMYbzcFChXJiB-8lJC47BSnfO0aPEg8WQe8oFg6M/edit?tab=t.0#heading=h.49h547gyfumd" target="_blank" class="doc-link-small">📄 Synchronisation et Optimisation Initiale (Google doc)</a>
+                            </td>
+                            <td>
+                                <strong>Bilan :</strong> La limite physique d'asymétrie de la puce est atteinte, provoquant un décalage minime mais réel entre les groupes de signaux.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <h3>L'Alignement Absolu : La Pré-Compensation Empirique</h3>
+                            </td>
+                            <td>
+                                <h4>Le changement de stratégie</h4>
+                                <p>Puisqu'on ne peut pas diviser un tick matériel, il faut contourner le défaut.</p>
+                                
+                                <h4 style="margin-top:15px;">Le Hack de la phase</h4>
+                                <p>Injection d'une avance artificielle d'exactement 1 tick d'horloge dans le registre de départ de S3 pour anticiper son retard matériel.</p>
+                            </td>
+                            <td>
+                                <img class="sae-image" src="image/figure5.1.jpg" alt="Figure 5 : Alignement 0ns" loading="lazy">
+                                <img class="sae-image" src="image/figure5.2.jpg" alt="Figure 5 : Alignement 0ns" loading="lazy">
+                                <a href="https://docs.google.com/document/d/1yfkcMYbzcFChXJiB-8lJC47BSnfO0aPEg8WQe8oFg6M/edit?tab=t.0#heading=h.fzxmctu2xbkf" target="_blank" class="doc-link-small">📄 La Pré-Compensation Empirique (Google doc)</a>
+                            </td>
+                            <td>
+                                <strong>Succès Total :</strong> L'écart temporel est totalement annulé. L'alignement parfait à la nanoseconde est validé.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="analyse-reflexive" style="margin-top: 60px; padding: 30px; background-color: white; border-radius: 8px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);">
+                <h3 class="step-title" style="margin-top: 0;">Analyse Réflexive & Conclusion</h3>
+                
+                <h4 style="color: #002f6c; margin-top: 20px; font-size: 1.3rem;">Validation de la chaîne de commande</h4>
+                <p>
+                    Pour confirmer la parfaite transmission des consignes entre l'interface Wi-Fi et le matériel, une configuration complète a été envoyée au générateur : 
+                    <strong>F<sub>S1</sub> = 1 kHz</strong>, rapport cyclique de <strong>50%</strong>, déphasage de <strong>90°</strong> pour S2, harmonique n=2 (soit <strong>F<sub>S3</sub> = 2 kHz</strong>) et déphasage harmonique de <strong>180°</strong> pour S4. 
+                </p>
+                <p>
+                    Les relevés à l'oscilloscope confirment une traduction physique absolue de ces valeurs. L'intégrité temporelle (zéro Jitter validé par la persistance infinie) et la précision de la synchronisation prouvent que ce prototype répond intégralement aux exigences métrologiques du laboratoire.
+                </p>
+
+                <div class="reflexive-images-container">
+                    <img class="sae-image reflexive-image" src="image/figure6.1.jpg" alt="Vue Globale Signaux">
+                    <img class="sae-image reflexive-image" src="image/figure6.2.jpg" alt="Vue Zoomée Signaux">
+                </div>
+                
+                <h4 style="color: #002f6c; margin-top: 30px; font-size: 1.3rem;">Perspectives et pistes d'amélioration</h4>
+                <p>Pour finaliser cet équipement de test et le rendre pleinement opérationnel pour le laboratoire, deux axes d'amélioration majeurs se dégagent :</p>
+                <ul style="margin-top: 15px; margin-left: 20px; line-height: 1.8;">
+                    <li><strong>Hardware :</strong> L'ajout d'un étage d'amplification matériel (buffers/AOP) permettrait de régler l'amplitude en tension, qui est actuellement figée à la logique 3.3V du microcontrôleur.</li>
+                    <li><strong>Software :</strong> L'intégration d'une API REST autoriserait l'automatisation complète des séquences de test via des scripts Python, s'affranchissant ainsi de l'interface web manuelle pour des campagnes de mesures intensives.</li>
+                </ul>
+                <a href="doc/SAE_6/SAE_6.ino" class="download-btn" target="_blank">📁 Code Complet</a>
+            </div>
+
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p><span class="copy-text" onclick="copyText('axel.leonidas.grall@gmail.com', this)">axel.leonidas.grall@gmail.com</span></p>
+                <p><span class="copy-text" onclick="copyText('0614112382', this)">06 14 11 23 82</span></p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Réseaux</h3>
+                <a href="https://www.linkedin.com/in/axel-leonidas-grall-83ba62302" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="#" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Navigation</h3>
+                <a href="../../index.html">Accueil</a>
+                <a href="../../BUT1/but1.html">BUT1</a>
+                <a href="../../BUT2/but2.html">BUT2</a>
+                <a href="../../BUT3/but3.html">BUT3</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Axel Léonidas Grall - Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <div id="imageLightbox" class="lightbox-modal">
+        <span class="close-lightbox">&times;</span>
+        <img class="lightbox-content" id="lightbox-img" style="display:none;" alt="Agrandissement">
+        <video class="lightbox-content" id="lightbox-video" controls style="display:none;">
+            Votre navigateur ne supporte pas la vidéo.
+        </video>
+        <div id="lightbox-caption"></div>
+    </div>
+
+    <script src="SAE_labo.js"></script>
+</body>
+</html>
